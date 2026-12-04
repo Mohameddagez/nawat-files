@@ -8,7 +8,7 @@ from telethon.sessions import StringSession
 
 TARGET = "@nawat_altib"
 SITE = "https://nawat-altib.pages.dev"
-DOC_EXTS = {".pdf", ".ppt", ".pptx", ".doc", ".docx", ".xls", ".xlsx"}
+DOC_EXTS = {".pdf", ".ppt", ".pptx", ".doc", ".docx", ".xls", ".xlsx", ".html", ".htm", ".txt"}
 ZIP_EXTS = {".zip", ".rar", ".7z"}
 IMG_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".heic"}   # صور مبعوثة كملف (الصور العادية ينقلها الناقل)
 AUD_EXTS = {".mp3", ".m4a", ".ogg", ".oga", ".opus", ".wav", ".aac"}
@@ -90,6 +90,20 @@ TOUCHES = {
 SEND = {"voice": ("sendVoice", "voice"), "audio": ("sendAudio", "audio")}  # الباقي sendDocument
 
 
+def neighbor_text(m, msgs):
+    """ملف بلا كلام: ناخذوا كلام الرسالة اللي قبله (ولا بعده) لو قريبة («هذا هو الشيت يلي نتكلم عليه»)."""
+    if not m.document:
+        return ""
+    near = [x for x in msgs if x.id != m.id and abs(x.id - m.id) <= 6 and x.message and not x.document
+            and not getattr(x, "photo", None) and abs((x.date - m.date).total_seconds()) <= 600]
+    before = sorted((x for x in near if x.id < m.id), key=lambda x: -x.id)
+    after = sorted((x for x in near if x.id > m.id), key=lambda x: x.id)
+    for x in before[:1] + after[:1]:
+        if len(x.message) <= 600:
+            return x.message
+    return ""
+
+
 def clean_caption(text, src):
     """نشيلوا روابط القناة المصدر ومعرّفها وتوقيعها، ونخلّوا باقي الكلام."""
     if not text:
@@ -154,7 +168,7 @@ async def main():
             if m.grouped_id and m.message:
                 group_text.setdefault(m.grouped_id, m.message)
         for m in new:
-            text = m.message or (group_text.get(m.grouped_id, "") if m.grouped_id else "")
+            text = m.message or (group_text.get(m.grouped_id, "") if m.grouped_id else "") or neighbor_text(m, msgs)
             info = file_info(m, text)
             if info:
                 key = f"{info['name'].lower()}|{info['size']}"
