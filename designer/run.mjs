@@ -16,7 +16,8 @@ const RELAY = "https://nawat-relay.dagez2006.workers.dev";
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
 const DRY = process.argv.includes("--dry"), FORCE = arg("--force"), OUT = arg("--out");
 
-const footer = (tags) => `━━━━━━━━━━━━━━\n${tags.map((t) => "#" + t).join(" ")}\n📲 تابعنا: @nawat_altib\n🌐 الموقع: <a href="${SITE}">nawat-altib.pages.dev</a>\n⠀`;
+// نفس تذييل الناقل: خط بالنواة فوق وشريط غليظ تحت يقفل المنشور (آخر رسالة في كل منشور)
+const footer = (tags) => `━━━━━━ 🧬 ━━━━━━\n${tags.map((t) => "#" + t).join(" ")}\n📲 تابعنا: @nawat_altib\n🌐 الموقع: <a href="${SITE}">nawat-altib.pages.dev</a>\n▰▰▰▰▰▰▰▰▰▰▰▰▰▰\n⠀`;
 const strip = (h) => h.replace(/<[^>]+>/g, "");
 
 // وقت ليبيا (UTC+2)
@@ -112,11 +113,43 @@ async function week() {
 async function challenge() {
   const c = CHALLENGES[state.chalN % CHALLENGES.length];
   const data = { mode: "challenge", theme: "gold", chip: "🎯 تحدي الأسبوع", sub: "فعالية", title: c.title, subtitle: "", body: c.body, steps: c.steps };
-  const caption = `🎯 <b>تحدي الأسبوع: ${c.title}</b>\n\n${c.body}\n\n${c.steps.map((s, i) => `${i + 1}️⃣ ${s}`).join("\n")}\n\nمعانا؟ صوّت تحت 👇\n\n${footer(["نواة_الطب", "تحدي_الأسبوع"])}`;
+  const caption = `🎯 <b>تحدي الأسبوع: ${c.title}</b>\n\n${c.body}\n\n${c.steps.map((s, i) => `${i + 1}️⃣ ${s}`).join("\n")}\n\nمعانا؟ صوّت تحت 👇`;
   await publish("challenge:" + ymd, data, caption.slice(0, 1024), async () => {
     await bot("sendPoll", { chat_id: TARGET, question: "داخل معانا في التحدي؟ 💪", options: [{ text: "إيه، داخل 🔥" }, { text: "نجرّب 👀" }, { text: "مش هالمرة" }], is_anonymous: "true", disable_notification: "true" });
+    await bot("sendMessage", { chat_id: TARGET, text: `☝️ <i>صوّت فوق، ونهاية الأسبوع نشوفوا كم واحد كمّل 💪</i>\n\n${footer(["نواة_الطب", "تحدي_الأسبوع"])}`, parse_mode: "HTML", disable_notification: "true", link_preview_options: { is_disabled: true } });
   });
   if (!DRY) state.chalN++;
+}
+
+// ── منشورات من عندنا (designer/queue/*.json) ────────
+// { "id": "...", "at": "2026-12-04T18:00" (وقت ليبيا، اختياري), "text": "HTML", "tags": ["..."],
+//   "card": { "theme", "chip", "sub", "title", "subtitle", "body" } (اختياري: تنزل صورة مصممة), "silent": true }
+// كل واحد ينزل مرة وحدة، واحد في كل دورة، وبرّا ساعات الهدوء (11 بالليل – 7 الصبح)
+async function queue() {
+  const dir = path.join(DIR, "queue");
+  if (!fs.existsSync(dir)) return;
+  const nowL = now.toISOString().slice(0, 16);
+  for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort()) {
+    const q = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+    const key = "q:" + (q.id || f);
+    if ((state.done[key] || (state.queue || {})[key]) && FORCE !== "queue") continue;
+    if (q.at && q.at > nowL && FORCE !== "queue") continue;
+    if ((hour >= 23 || hour < 7) && FORCE !== "queue") return;
+    const foot = footer(["نواة_الطب", ...(q.tags || [])]);
+    const caption = `${q.text}\n\n${foot}`;
+    const silent = q.silent === false ? "false" : "true";
+    console.log("→", key);
+    if (q.card) {
+      await publish(key, { mode: "fact", theme: "teal", ...q.card }, caption.slice(0, 1024));
+    } else if (!DRY) {
+      const m = await bot("sendMessage", { chat_id: TARGET, text: caption, parse_mode: "HTML", disable_notification: silent, link_preview_options: { is_disabled: true } });
+      try { await bot("setMessageReaction", { chat_id: TARGET, message_id: String(m.message_id), reaction: [{ type: "emoji", emoji: "❤" }] }); } catch {}
+      state.done[key] = m.message_id;
+    }
+    // سجل دايم للطابور (done يتقص لآخر 60)
+    if (!DRY) (state.queue = state.queue || {})[key] = state.done[key] || 1;
+    return;
+  }
 }
 
 const due = (key, ok) => FORCE === key.split(":")[0] || (!FORCE && ok && !state.done[key] && hour < 23);
@@ -124,6 +157,7 @@ try {
   if (due("week:" + ymd, wday === 6 && hour >= 9)) await week();
   if (due("challenge:" + ymd, wday === 3 && hour >= 18)) await challenge();
   if (due("fact:" + ymd, wday !== 5 && dayN % 2 === 0 && hour >= 16)) await fact();
+  if (!FORCE || FORCE === "queue") await queue();
 } finally {
   if (browser) await browser.close();
   // نخلّوا آخر 60 مفتاح بس

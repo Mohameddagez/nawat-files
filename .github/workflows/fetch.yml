@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths-ignore: [state.json]
+    paths-ignore: [state.json, design-state.json, "designer/**"]
 permissions:
   contents: write
 concurrency:

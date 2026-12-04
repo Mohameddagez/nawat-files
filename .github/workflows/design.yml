@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["designer/queue/**"]
 permissions:
   contents: write
 concurrency:

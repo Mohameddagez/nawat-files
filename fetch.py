@@ -14,6 +14,10 @@ IMG_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".heic"}   # صور مبعوثة �
 AUD_EXTS = {".mp3", ".m4a", ".ogg", ".oga", ".opus", ".wav", ".aac"}
 # الملفات الصوتية (مش الفويس): بس لو اسمها ولا كلامها دراسي، باش ما يدخلش أناشيد بموسيقى ولا أغاني
 STUDY = re.compile(r"محاضر|شرح|درس|مراجع|ملخص|سؤال|اسئل|أسئل|مادة|lec|lecture|chapter|ch\s?\d|anat|physio|histo|bio|embryo|chem|lab|عملي|نظري|امتحان|سكشن|section", re.I)
+# ملفات مش طبية (سور/أذكار/أدعية…): ما ننقلوهاش، والكلام الديني/الدعاء ما نديروهش وصف لملف
+NONMED = re.compile(r"سور[ةه]|أذكار|اذكار|ادعية|أدعية|دعاء|رقي[ةه]|قرآن|قران|مصحف|حصن المسلم|تلاوة|quran|surah|adhkar|azkar", re.I)
+PIOUS = re.compile(r"﴿|قال تعالى|قال الله|صلى الله عليه|ﷺ|اللهم|ادعو|ادعيل|دعواتكم|سبحان|استغفر|لا إله إلا|الحمد لله رب")
+GENERIC = re.compile(r"^(file|document|doc|voice|audio|img|image|photo|scan|new|untitled)[\s_\-\d]*$", re.I)
 KINDS = {  # النوع: (العنوان، الهاشتاق)
     "doc": ("📚 <b>مصادر</b>", "مصادر"),
     "zip": ("🗂 <b>ملفات مضغوطة</b>", "مصادر"),
@@ -23,13 +27,14 @@ KINDS = {  # النوع: (العنوان، الهاشتاق)
 }
 MAX_BYTES = 45 * 1024 * 1024      # حد البوت 50MB
 PER_RUN = 6                       # ملفات في كل دورة (باش ما نزحموش القناة مرة وحدة)
-SEEN_MAX = 400
+SEEN_MAX = 900
 STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "state.json")
 DRY = "--dry" in sys.argv         # يطبع شن كان بينزل بدون نشر
 
 def footer(tag):
-    return (f"━━━━━━━━━━━━━━\n#نواة_الطب #{tag}\n📲 تابعنا: @nawat_altib\n"
-            f'🌐 الموقع: <a href="{SITE}">nawat-altib.pages.dev</a>\n⠀')
+    # نفس تذييل الناقل: خط بالنواة فوق وشريط غليظ تحت يقفل المنشور
+    return (f"━━━━━━ 🧬 ━━━━━━\n#نواة_الطب #{tag}\n📲 تابعنا: @nawat_altib\n"
+            f'🌐 الموقع: <a href="{SITE}">nawat-altib.pages.dev</a>\n▰▰▰▰▰▰▰▰▰▰▰▰▰▰\n⠀')
 EMOJI_START = re.compile(r"^[\U0001F300-\U0001FAFF☀-➿]")
 
 
@@ -42,7 +47,14 @@ def sources():
 def load():
     try:
         with open(STATE, encoding="utf-8") as f:
-            return json.load(f)
+            st = json.load(f)
+        # مفاتيح الأسماء للملفات القديمة (قبل ما نزيدوها)
+        for k in list(st["seen"]):
+            if "|" in k and not k.startswith("n:"):
+                nk = name_key(k.rsplit("|", 1)[0])
+                if nk and nk not in st["seen"]:
+                    st["seen"].append(nk)
+        return st
     except FileNotFoundError:
         return {"last": {}, "seen": []}
 
@@ -90,8 +102,17 @@ TOUCHES = {
 SEND = {"voice": ("sendVoice", "voice"), "audio": ("sendAudio", "audio")}  # الباقي sendDocument
 
 
-def neighbor_text(m, msgs):
-    """ملف بلا كلام: ناخذوا كلام الرسالة اللي قبله (ولا بعده) لو قريبة («هذا هو الشيت يلي نتكلم عليه»)."""
+def name_key(name):
+    """مفتاح الاسم بلا امتداد ولا رموز: «AN131 Practical V2.pdf» بحجم ثاني = نفس الملف. الأسماء العامة (file/voice…) ما تحسبش."""
+    base = re.sub(r"[\s_\-\.\(\)\[\]]+", " ", os.path.splitext(name)[0]).strip().lower()
+    if len(base) < 6 or GENERIC.match(base):
+        return None
+    return "n:" + base
+
+
+def neighbor_text(m, msgs, used):
+    """ملف بلا كلام: ناخذوا كلام الرسالة اللي قبله (ولا بعده) لو قريبة («هذا هو الشيت يلي نتكلم عليه»).
+    كل رسالة تنستعمل وصف لملف واحد بس (used)، باش ما يتكررش نفس الكلام على 5 ملفات."""
     if not m.document:
         return ""
     near = [x for x in msgs if x.id != m.id and abs(x.id - m.id) <= 6 and x.message and not x.document
@@ -99,7 +120,10 @@ def neighbor_text(m, msgs):
     before = sorted((x for x in near if x.id < m.id), key=lambda x: -x.id)
     after = sorted((x for x in near if x.id > m.id), key=lambda x: x.id)
     for x in before[:1] + after[:1]:
-        if len(x.message) <= 600:
+        if x.id in used:
+            return ""
+        if len(x.message) <= 600 and not PIOUS.search(x.message):
+            used.add(x.id)
             return x.message
     return ""
 
@@ -119,10 +143,12 @@ def clean_caption(text, src):
     return re.sub(r"\n{3,}", "\n\n", t)
 
 
-def caption_for(text, src, kind="doc"):
+def caption_for(text, src, kind="doc", name=""):
     title, tag = KINDS[kind]
     foot = footer(tag)
     body = html.escape(clean_caption(text, src))
+    if not body and name and kind not in ("voice",):  # بلا كلام: اسم الملف هو الوصف
+        body = f"<b>{html.escape(os.path.splitext(name)[0])}</b>"
     head = "" if body and EMOJI_START.match(body) else title
     touch = f"<i>{random.choice(TOUCHES[kind])}</i>" if random.random() < 0.4 else ""
     room = 1024 - len(foot) - len(head) - len(touch) - 10
@@ -163,21 +189,34 @@ async def main():
             continue
         new = sorted((m for m in msgs if m.id > last), key=lambda m: m.id)
         # كلام الألبوم (مجموعة ملفات) يكون على وحدة منهم بس
-        group_text = {}
+        group_text, group_used, used = {}, set(), set()
         for m in new:
             if m.grouped_id and m.message:
                 group_text.setdefault(m.grouped_id, m.message)
         for m in new:
-            text = m.message or (group_text.get(m.grouped_id, "") if m.grouped_id else "") or neighbor_text(m, msgs)
+            if m.message:
+                text = m.message
+            elif m.grouped_id and m.grouped_id in group_text:
+                # كلام الألبوم على أول ملف بس، والباقي ياخذوا اسمهم
+                text = "" if m.grouped_id in group_used else group_text[m.grouped_id]
+                group_used.add(m.grouped_id)
+            else:
+                text = neighbor_text(m, msgs, used)
+            if text and PIOUS.search(text):
+                text = ""
             info = file_info(m, text)
+            if info and NONMED.search(info["name"] + " " + (m.message or "")):
+                print(src, m.id, "مش طبي:", info["name"])
+                info = None
             if info:
                 key = f"{info['name'].lower()}|{info['size']}"
-                if key in st["seen"]:
+                nk = name_key(info["name"])
+                if key in st["seen"] or (nk and nk in st["seen"]):
                     print(src, m.id, "مكرر:", info["name"])
                 else:
                     if budget <= 0:
                         break  # نكمّلوا من هني في الدورة الجاية
-                    cap = caption_for(text, src, info["kind"])
+                    cap = caption_for(text, src, info["kind"], info["name"])
                     print(src, m.id, "→", info["kind"], info["name"], f"{info['size'] // 1024}KB")
                     if not DRY:
                         data = await client.download_media(m, file=bytes)
@@ -192,6 +231,8 @@ async def main():
                             pass
                         time.sleep(3)
                     st["seen"].append(key)
+                    if nk:
+                        st["seen"].append(nk)
                     budget -= 1
             st["last"][src] = m.id
     await client.disconnect()
