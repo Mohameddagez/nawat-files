@@ -1,4 +1,4 @@
-# جالب الملفات: حساب تيليجرام يقرا القنوات، ولما ينزل ملف (PDF/PowerPoint/Word)
+# جالب الملفات: حساب تيليجرام يقرا القنوات، ولما ينزل ملف (PDF/PowerPoint/Word/ZIP/صور كملف/فويس/صوتيات دراسية)
 # يحمّله، والبوت @med2006bot ينشره في @nawat_altib بنفس شكل الناقل.
 # يخدم على GitHub Actions كل 10 دقايق. الحالة (آخر رسالة شفناها + الملفات اللي نزلت) في state.json
 import asyncio, html, json, os, re, sys, time
@@ -8,15 +8,28 @@ from telethon.sessions import StringSession
 
 TARGET = "@nawat_altib"
 SITE = "https://nawat-altib.pages.dev"
-EXTS = {".pdf", ".ppt", ".pptx", ".doc", ".docx"}
+DOC_EXTS = {".pdf", ".ppt", ".pptx", ".doc", ".docx", ".xls", ".xlsx"}
+ZIP_EXTS = {".zip", ".rar", ".7z"}
+IMG_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".heic"}   # صور مبعوثة كملف (الصور العادية ينقلها الناقل)
+AUD_EXTS = {".mp3", ".m4a", ".ogg", ".oga", ".opus", ".wav", ".aac"}
+# الملفات الصوتية (مش الفويس): بس لو اسمها ولا كلامها دراسي، باش ما يدخلش أناشيد بموسيقى ولا أغاني
+STUDY = re.compile(r"محاضر|شرح|درس|مراجع|ملخص|سؤال|اسئل|أسئل|مادة|lec|lecture|chapter|ch\s?\d|anat|physio|histo|bio|embryo|chem|lab|عملي|نظري|امتحان|سكشن|section", re.I)
+KINDS = {  # النوع: (العنوان، الهاشتاق)
+    "doc": ("📚 <b>مصادر</b>", "مصادر"),
+    "zip": ("🗂 <b>ملفات مضغوطة</b>", "مصادر"),
+    "img": ("🖼 <b>صور</b>", "مصادر"),
+    "voice": ("🎙 <b>شرح صوتي</b>", "صوتيات"),
+    "audio": ("🎧 <b>صوتيات</b>", "صوتيات"),
+}
 MAX_BYTES = 45 * 1024 * 1024      # حد البوت 50MB
 PER_RUN = 6                       # ملفات في كل دورة (باش ما نزحموش القناة مرة وحدة)
 SEEN_MAX = 400
 STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "state.json")
 DRY = "--dry" in sys.argv         # يطبع شن كان بينزل بدون نشر
 
-FOOTER = ("━━━━━━━━━━━━━━\n#نواة_الطب #مصادر\n📲 تابعنا: @nawat_altib\n"
-          f'🌐 الموقع: <a href="{SITE}">nawat-altib.pages.dev</a>\n⠀')
+def footer(tag):
+    return (f"━━━━━━━━━━━━━━\n#نواة_الطب #{tag}\n📲 تابعنا: @nawat_altib\n"
+            f'🌐 الموقع: <a href="{SITE}">nawat-altib.pages.dev</a>\n⠀')
 EMOJI_START = re.compile(r"^[\U0001F300-\U0001FAFF☀-➿]")
 
 
@@ -40,15 +53,33 @@ def save(st):
         json.dump(st, f, ensure_ascii=False, indent=1)
 
 
-def file_info(m):
+def file_info(m, text=""):
     d = m.document
-    if not d:
+    if not d or not d.size or d.size > MAX_BYTES:
         return None
     name = getattr(m.file, "name", None) or ""
     ext = (os.path.splitext(name)[1] or m.file.ext or "").lower()
-    if ext not in EXTS or not d.size or d.size > MAX_BYTES:
+    if getattr(m, "voice", None):
+        kind, name = "voice", name or f"voice{ext or '.ogg'}"
+    elif getattr(m, "video_note", None) or getattr(m, "gif", None) or getattr(m, "sticker", None):
         return None
-    return {"name": name or f"file{ext}", "size": d.size, "ext": ext}
+    elif getattr(m, "audio", None) or ext in AUD_EXTS:
+        title = " ".join(x for x in (name, getattr(m.file, "title", None) or "", text or "") if x)
+        if not STUDY.search(title):
+            return None  # صوت مش دراسي (أنشودة/أغنية…): ما ننقلوهش
+        kind = "audio"
+    elif ext in DOC_EXTS:
+        kind = "doc"
+    elif ext in ZIP_EXTS:
+        kind = "zip"
+    elif ext in IMG_EXTS:
+        kind = "img"
+    else:
+        return None
+    return {"name": name or f"file{ext}", "size": d.size, "ext": ext, "kind": kind}
+
+
+SEND = {"voice": ("sendVoice", "voice"), "audio": ("sendAudio", "audio")}  # الباقي sendDocument
 
 
 def clean_caption(text, src):
@@ -66,13 +97,15 @@ def clean_caption(text, src):
     return re.sub(r"\n{3,}", "\n\n", t)
 
 
-def caption_for(text, src):
+def caption_for(text, src, kind="doc"):
+    title, tag = KINDS[kind]
+    foot = footer(tag)
     body = html.escape(clean_caption(text, src))
-    head = "" if body and EMOJI_START.match(body) else "📚 <b>مصادر</b>"
-    room = 1024 - len(FOOTER) - len(head) - 8
+    head = "" if body and EMOJI_START.match(body) else title
+    room = 1024 - len(foot) - len(head) - 8
     if len(body) > room:
         body = body[: room - 1].rstrip() + "…"
-    return "\n\n".join(x for x in (head, body, FOOTER) if x)
+    return "\n\n".join(x for x in (head, body, foot) if x)
 
 
 def bot(method, data=None, files=None):
@@ -112,7 +145,8 @@ async def main():
             if m.grouped_id and m.message:
                 group_text.setdefault(m.grouped_id, m.message)
         for m in new:
-            info = file_info(m)
+            text = m.message or (group_text.get(m.grouped_id, "") if m.grouped_id else "")
+            info = file_info(m, text)
             if info:
                 key = f"{info['name'].lower()}|{info['size']}"
                 if key in st["seen"]:
@@ -120,14 +154,14 @@ async def main():
                 else:
                     if budget <= 0:
                         break  # نكمّلوا من هني في الدورة الجاية
-                    text = m.message or (group_text.get(m.grouped_id, "") if m.grouped_id else "")
-                    cap = caption_for(text, src)
-                    print(src, m.id, "→", info["name"], f"{info['size'] // 1024}KB")
+                    cap = caption_for(text, src, info["kind"])
+                    print(src, m.id, "→", info["kind"], info["name"], f"{info['size'] // 1024}KB")
                     if not DRY:
                         data = await client.download_media(m, file=bytes)
-                        res = bot("sendDocument",
+                        method, field = SEND.get(info["kind"], ("sendDocument", "document"))
+                        res = bot(method,
                                   {"chat_id": TARGET, "caption": cap, "parse_mode": "HTML", "disable_notification": "true"},
-                                  {"document": (info["name"], data)})
+                                  {field: (info["name"], data)})
                         try:
                             bot("setMessageReaction", {"chat_id": TARGET, "message_id": res["message_id"],
                                                        "reaction": json.dumps([{"type": "emoji", "emoji": "❤"}])})
