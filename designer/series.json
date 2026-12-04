@@ -1,41 +1,204 @@
 {
   "meta": {
-    "usmle": { "name": "USMLE", "emoji": "🩺", "theme": "blue", "tag": "USMLE" },
-    "plab": { "name": "PLAB", "emoji": "🏥", "theme": "plum", "tag": "PLAB" },
-    "research": { "name": "البحث العلمي", "emoji": "🔬", "theme": "teal", "tag": "البحث_العلمي" }
+    "summary": {
+      "name": "ملخصات المنهج",
+      "emoji": "📝",
+      "theme": "gold",
+      "tag": "ملخصات"
+    },
+    "usmle": {
+      "name": "USMLE",
+      "emoji": "🩺",
+      "theme": "blue",
+      "tag": "USMLE"
+    },
+    "plab": {
+      "name": "PLAB",
+      "emoji": "🏥",
+      "theme": "plum",
+      "tag": "PLAB"
+    },
+    "research": {
+      "name": "البحث العلمي",
+      "emoji": "🔬",
+      "theme": "teal",
+      "tag": "البحث_العلمي"
+    }
   },
   "usmle": [
-    { "title": "شن هو USMLE؟", "body": "امتحان الترخيص الطبي الأمريكي، على 3 خطوات:\n<b>Step 1</b>: العلوم الأساسية\n<b>Step 2 CK</b>: المعرفة الإكلينيكية\n<b>Step 3</b>: بعد التخرج، غالباً وانت في الإقامة\nوبيهم تقدّم على الإقامة في أمريكا (The Match)" },
-    { "title": "Step 1 صار Pass/Fail", "body": "من يناير 2022 نتيجة Step 1 <b>ناجح ولا راسب</b> بس، بلا درجة.\nيعني اللي يفرّقك توا:\n<b>Step 2 CK</b> (عليه درجة)، البحث، والخبرة الإكلينيكية في أمريكا" },
-    { "title": "تقدر تبدا وانت طالب", "body": "Step 1 تقدر تقعدله وانت طالب، لو كليتك مدرجة في <b>World Directory of Medical Schools</b>.\nأحسن وقت: بعد سنوات العلوم الأساسية، والمادة طازة في راسك 🧠" },
-    { "title": "شكل امتحان Step 1", "body": "يوم واحد: <b>7 بلوكات</b>، كل بلوك ساعة ولين 40 سؤال.\nالأسئلة <b>Clinical vignettes</b>: حالة مريض، والسؤال على الآلية ولا التشخيص ولا العلاج.\nيعني الحفظ وحده ما يكفيش، لازم تفهم" },
-    { "title": "المصادر الأساسية", "body": "📘 <b>First Aid</b>: العمود الفقري\n🧪 <b>UWorld</b>: أهم بنك أسئلة\n🩸 <b>Pathoma</b>: الباثولوجي\n🎥 <b>Boards & Beyond</b>: شرح بالفيديو\n🧩 <b>Sketchy</b>: الميكروب والفارما بالصور" },
-    { "title": "ابدا من مذاكرة الجامعة", "body": "كل مادة تذاكرها توا، افتح الفصل متاعها في <b>First Aid</b> وعلّم عليه.\nلما تبدا تحضير USMLE تلقى نص الطريق مقطوع ✅" },
-    { "title": "Anki وتكرار المعلومة", "body": "مذاكرة USMLE = أسئلة + تكرار.\n<b>Anki</b> يعاودلك المعلومة قبل ما تنساها (Spaced repetition)، وفيه دِكات جاهزة مشهورة زي <b>AnKing</b>.\n20 دقيقة في اليوم تفرق واجد" },
-    { "title": "شهادة ECFMG", "body": "باش تدخل الإقامة كخريج من برا أمريكا تحتاج شهادة <b>ECFMG</b>:\nStep 1 + Step 2 CK + امتحان إنجليزي <b>OET Medicine</b>\nالشروط تتحدّث، فديما شيّك موقعهم الرسمي" },
-    { "title": "USCE ورسايل التوصية", "body": "الخبرة الإكلينيكية في أمريكا <b>USCE</b> (Electives / Observerships)\nورسايل التوصية <b>LoRs</b> من أطباء هناك\nتفرق واجد في Match، حتى قد الدرجات" },
-    { "title": "خطة تحضير Step 1", "body": "1️⃣ علوم أساسية قوية من الكلية\n2️⃣ First Aid + فيديوهات\n3️⃣ <b>UWorld</b> كامل (ومرة ثانية لو تقدر)\n4️⃣ <b>NBME</b> تقيس بيهم مستواك\n5️⃣ حدد الموعد لما درجاتك تثبت" }
+    {
+      "title": "شن هو USMLE؟",
+      "body": "امتحان الترخيص الطبي الأمريكي، على 3 خطوات:\n<b>Step 1</b>: العلوم الأساسية\n<b>Step 2 CK</b>: المعرفة الإكلينيكية\n<b>Step 3</b>: بعد التخرج، غالباً وانت في الإقامة\nوبيهم تقدّم على الإقامة في أمريكا (The Match)"
+    },
+    {
+      "title": "Step 1 صار Pass/Fail",
+      "body": "من يناير 2022 نتيجة Step 1 <b>ناجح ولا راسب</b> بس، بلا درجة.\nيعني اللي يفرّقك توا:\n<b>Step 2 CK</b> (عليه درجة)، البحث، والخبرة الإكلينيكية في أمريكا"
+    },
+    {
+      "title": "تقدر تبدا وانت طالب",
+      "body": "Step 1 تقدر تقعدله وانت طالب، لو كليتك مدرجة في <b>World Directory of Medical Schools</b>.\nأحسن وقت: بعد سنوات العلوم الأساسية، والمادة طازة في راسك 🧠"
+    },
+    {
+      "title": "شكل امتحان Step 1",
+      "body": "يوم واحد: <b>7 بلوكات</b>، كل بلوك ساعة ولين 40 سؤال.\nالأسئلة <b>Clinical vignettes</b>: حالة مريض، والسؤال على الآلية ولا التشخيص ولا العلاج.\nيعني الحفظ وحده ما يكفيش، لازم تفهم"
+    },
+    {
+      "title": "المصادر الأساسية",
+      "body": "📘 <b>First Aid</b>: العمود الفقري\n🧪 <b>UWorld</b>: أهم بنك أسئلة\n🩸 <b>Pathoma</b>: الباثولوجي\n🎥 <b>Boards & Beyond</b>: شرح بالفيديو\n🧩 <b>Sketchy</b>: الميكروب والفارما بالصور"
+    },
+    {
+      "title": "ابدا من مذاكرة الجامعة",
+      "body": "كل مادة تذاكرها توا، افتح الفصل متاعها في <b>First Aid</b> وعلّم عليه.\nلما تبدا تحضير USMLE تلقى نص الطريق مقطوع ✅"
+    },
+    {
+      "title": "Anki وتكرار المعلومة",
+      "body": "مذاكرة USMLE = أسئلة + تكرار.\n<b>Anki</b> يعاودلك المعلومة قبل ما تنساها (Spaced repetition)، وفيه دِكات جاهزة مشهورة زي <b>AnKing</b>.\n20 دقيقة في اليوم تفرق واجد"
+    },
+    {
+      "title": "شهادة ECFMG",
+      "body": "باش تدخل الإقامة كخريج من برا أمريكا تحتاج شهادة <b>ECFMG</b>:\nStep 1 + Step 2 CK + امتحان إنجليزي <b>OET Medicine</b>\nالشروط تتحدّث، فديما شيّك موقعهم الرسمي"
+    },
+    {
+      "title": "USCE ورسايل التوصية",
+      "body": "الخبرة الإكلينيكية في أمريكا <b>USCE</b> (Electives / Observerships)\nورسايل التوصية <b>LoRs</b> من أطباء هناك\nتفرق واجد في Match، حتى قد الدرجات"
+    },
+    {
+      "title": "خطة تحضير Step 1",
+      "body": "1️⃣ علوم أساسية قوية من الكلية\n2️⃣ First Aid + فيديوهات\n3️⃣ <b>UWorld</b> كامل (ومرة ثانية لو تقدر)\n4️⃣ <b>NBME</b> تقيس بيهم مستواك\n5️⃣ حدد الموعد لما درجاتك تثبت"
+    }
   ],
   "plab": [
-    { "title": "شن هو PLAB؟", "body": "امتحان المجلس الطبي البريطاني <b>GMC</b> للأطباء الدوليين باش يخدموا في بريطانيا (NHS).\nجزئين:\n<b>PLAB 1</b>: نظري\n<b>PLAB 2</b>: عملي OSCE" },
-    { "title": "الإنجليزي قبل كل شي", "body": "قبل PLAB 1 لازم امتحان إنجليزي:\n<b>IELTS Academic</b>: 7.5 إجمالي و7 في كل جزء\nولا <b>OET Medicine</b>: درجة B في الأربع أجزاء\nابدا تقوّي فيه من توا 💪" },
-    { "title": "PLAB 1", "body": "<b>180 سؤال SBA</b> في 3 ساعات.\nالأسئلة على الممارسة في بريطانيا: شن يدير طبيب في سنته الأولى (Foundation) في NHS.\nيعني الإجابة الصح حسب الإرشادات البريطانية" },
-    { "title": "مصادر PLAB 1", "body": "📗 <b>NICE guidelines</b> و<b>CKS</b>: الإجابة الصح ديما حسبهم\n📚 بنوك أسئلة PLAB\n🩺 <b>Oxford Handbook of Clinical Medicine</b>\nحل أسئلة واجد، واقرا الشرح حتى لو جاوبت صح" },
-    { "title": "PLAB 2", "body": "امتحان OSCE في مانشستر: <b>16 محطة</b>.\nأخذ تاريخ مرضي، فحص، شرح للمريض، وأخلاقيات المهنة.\nالتواصل مع المريض مهم قد المعلومة 🗣" },
-    { "title": "بعد ما تنجح", "body": "تقدّم على التسجيل في <b>GMC</b> (License to practise)\nوبعدها تقدّم على وظايف NHS.\nأول وظيفة غالباً <b>Trust grade</b> ولا <b>Clinical fellow</b>، ومنها للتخصص" },
-    { "title": "USMLE ولا PLAB؟", "body": "🇺🇸 <b>USMLE</b>: إقامة منظمة وتخصص، لكن تكلفة أعلى ومنافسة قوية\n🇬🇧 <b>PLAB</b>: طريق أقصر للخدمة، والتخصص بعدين\nاختار حسب هدفك، مش حسب صاحبك 😉" },
-    { "title": "ابدا من توا", "body": "حتى وانت في السنوات الأولى:\n✅ قوّي الإنجليزي (IELTS / OET)\n✅ تعلّم تتكلم مع المرضى بثقة\n✅ تعرّف على <b>NICE guidelines</b>\nخطوات صغيرة توا توفرلك سنة بعدين" }
+    {
+      "title": "شن هو PLAB؟",
+      "body": "امتحان المجلس الطبي البريطاني <b>GMC</b> للأطباء الدوليين باش يخدموا في بريطانيا (NHS).\nجزئين:\n<b>PLAB 1</b>: نظري\n<b>PLAB 2</b>: عملي OSCE"
+    },
+    {
+      "title": "الإنجليزي قبل كل شي",
+      "body": "قبل PLAB 1 لازم امتحان إنجليزي:\n<b>IELTS Academic</b>: 7.5 إجمالي و7 في كل جزء\nولا <b>OET Medicine</b>: درجة B في الأربع أجزاء\nابدا تقوّي فيه من توا 💪"
+    },
+    {
+      "title": "PLAB 1",
+      "body": "<b>180 سؤال SBA</b> في 3 ساعات.\nالأسئلة على الممارسة في بريطانيا: شن يدير طبيب في سنته الأولى (Foundation) في NHS.\nيعني الإجابة الصح حسب الإرشادات البريطانية"
+    },
+    {
+      "title": "مصادر PLAB 1",
+      "body": "📗 <b>NICE guidelines</b> و<b>CKS</b>: الإجابة الصح ديما حسبهم\n📚 بنوك أسئلة PLAB\n🩺 <b>Oxford Handbook of Clinical Medicine</b>\nحل أسئلة واجد، واقرا الشرح حتى لو جاوبت صح"
+    },
+    {
+      "title": "PLAB 2",
+      "body": "امتحان OSCE في مانشستر: <b>16 محطة</b>.\nأخذ تاريخ مرضي، فحص، شرح للمريض، وأخلاقيات المهنة.\nالتواصل مع المريض مهم قد المعلومة 🗣"
+    },
+    {
+      "title": "بعد ما تنجح",
+      "body": "تقدّم على التسجيل في <b>GMC</b> (License to practise)\nوبعدها تقدّم على وظايف NHS.\nأول وظيفة غالباً <b>Trust grade</b> ولا <b>Clinical fellow</b>، ومنها للتخصص"
+    },
+    {
+      "title": "USMLE ولا PLAB؟",
+      "body": "🇺🇸 <b>USMLE</b>: إقامة منظمة وتخصص، لكن تكلفة أعلى ومنافسة قوية\n🇬🇧 <b>PLAB</b>: طريق أقصر للخدمة، والتخصص بعدين\nاختار حسب هدفك، مش حسب صاحبك 😉"
+    },
+    {
+      "title": "ابدا من توا",
+      "body": "حتى وانت في السنوات الأولى:\n✅ قوّي الإنجليزي (IELTS / OET)\n✅ تعلّم تتكلم مع المرضى بثقة\n✅ تعرّف على <b>NICE guidelines</b>\nخطوات صغيرة توا توفرلك سنة بعدين"
+    }
   ],
   "research": [
-    { "title": "ليش البحث العلمي؟", "body": "البحث يفرق في الإقامة والتخصص، وحتى في فهمك للطب.\nوتقدر تبدا <b>وانت طالب</b>، مش لازم تستنى التخرج 🔬\nفي السلسلة هذي نمشوا معاك خطوة خطوة" },
-    { "title": "هرم الأدلة", "body": "من الأقوى للأضعف:\n<b>Systematic review & Meta-analysis</b>\nRandomized controlled trial <b>(RCT)</b>\nCohort · Case-control\nCase series / Case report\nآراء الخبراء" },
-    { "title": "كيف تقرا ورقة بحثية", "body": "الورقة مقسومة <b>IMRaD</b>:\n<b>I</b>ntroduction: ليش درسوه؟\n<b>M</b>ethods: كيف؟\n<b>R</b>esults: شن لقوا؟\n<b>D</b>iscussion: شن يعني؟\nابدا بAbstract والجداول والصور" },
-    { "title": "سؤال البحث: PICO", "body": "كل بحث يبدا بسؤال واضح:\n<b>P</b>atient: على من؟\n<b>I</b>ntervention: شن نجربوا؟\n<b>C</b>omparison: مقابل شن؟\n<b>O</b>utcome: شن نقيسوا؟" },
-    { "title": "البحث في PubMed", "body": "استعمل كلمات <b>MeSH</b>، واربطها بـ AND / OR.\nفلتر بنوع المقال والسنة.\nوابدا بالـ<b>Reviews</b>: أحسن مدخل لأي موضوع جديد" },
-    { "title": "أول بحث: Case report", "body": "شفت حالة نادرة ولا غريبة في المستشفى؟\nمع طبيب مشرف وموافقة المريض تقدر تكتب <b>Case report</b>.\nأسهل باب تدخل منه للنشر ✍️" },
-    { "title": "رتّب مراجعك", "body": "ما تكتبش المراجع بإيدك!\n<b>Zotero</b> (مجاني) ولا <b>Mendeley</b>\nيرتبولك المراجع بأي ستايل (Vancouver / APA) بضغطة وحدة" },
-    { "title": "أخلاقيات البحث", "body": "أي بحث فيه مرضى ولا بياناتهم يحتاج:\n✅ موافقة <b>لجنة الأخلاقيات</b>\n✅ موافقة المريض\nوالسرقة العلمية <b>Plagiarism</b> ممكن تنهي مسيرتك قبل ما تبدا" },
-    { "title": "p-value ببساطة", "body": "لما تكون <b>p أقل من 0.05</b>: لو ما فيش فرق حقيقي، احتمال نشوفوا نتيجة زي هذي أقل من 5%.\nلكن ما يعنيش إن الفرق <b>مهم للمريض</b>.\nشوف حجم التأثير وConfidence interval معاها" },
-    { "title": "كيف تلقى مشرف", "body": "اختار دكتور يخدم في مجال يعجبك، وابعتله رسالة قصيرة:\nشن تبي تتعلم، شن تقدر تدير، وقداش وقتك.\nكون جاد ومنتظم، والمشرف الباهي يفتحلك أبواب 🚪" }
+    {
+      "title": "ليش البحث العلمي؟",
+      "body": "البحث يفرق في الإقامة والتخصص، وحتى في فهمك للطب.\nوتقدر تبدا <b>وانت طالب</b>، مش لازم تستنى التخرج 🔬\nفي السلسلة هذي نمشوا معاك خطوة خطوة"
+    },
+    {
+      "title": "هرم الأدلة",
+      "body": "من الأقوى للأضعف:\n<b>Systematic review & Meta-analysis</b>\nRandomized controlled trial <b>(RCT)</b>\nCohort · Case-control\nCase series / Case report\nآراء الخبراء"
+    },
+    {
+      "title": "كيف تقرا ورقة بحثية",
+      "body": "الورقة مقسومة <b>IMRaD</b>:\n<b>I</b>ntroduction: ليش درسوه؟\n<b>M</b>ethods: كيف؟\n<b>R</b>esults: شن لقوا؟\n<b>D</b>iscussion: شن يعني؟\nابدا بAbstract والجداول والصور"
+    },
+    {
+      "title": "سؤال البحث: PICO",
+      "body": "كل بحث يبدا بسؤال واضح:\n<b>P</b>atient: على من؟\n<b>I</b>ntervention: شن نجربوا؟\n<b>C</b>omparison: مقابل شن؟\n<b>O</b>utcome: شن نقيسوا؟"
+    },
+    {
+      "title": "البحث في PubMed",
+      "body": "استعمل كلمات <b>MeSH</b>، واربطها بـ AND / OR.\nفلتر بنوع المقال والسنة.\nوابدا بالـ<b>Reviews</b>: أحسن مدخل لأي موضوع جديد"
+    },
+    {
+      "title": "أول بحث: Case report",
+      "body": "شفت حالة نادرة ولا غريبة في المستشفى؟\nمع طبيب مشرف وموافقة المريض تقدر تكتب <b>Case report</b>.\nأسهل باب تدخل منه للنشر ✍️"
+    },
+    {
+      "title": "رتّب مراجعك",
+      "body": "ما تكتبش المراجع بإيدك!\n<b>Zotero</b> (مجاني) ولا <b>Mendeley</b>\nيرتبولك المراجع بأي ستايل (Vancouver / APA) بضغطة وحدة"
+    },
+    {
+      "title": "أخلاقيات البحث",
+      "body": "أي بحث فيه مرضى ولا بياناتهم يحتاج:\n✅ موافقة <b>لجنة الأخلاقيات</b>\n✅ موافقة المريض\nوالسرقة العلمية <b>Plagiarism</b> ممكن تنهي مسيرتك قبل ما تبدا"
+    },
+    {
+      "title": "p-value ببساطة",
+      "body": "لما تكون <b>p أقل من 0.05</b>: لو ما فيش فرق حقيقي، احتمال نشوفوا نتيجة زي هذي أقل من 5%.\nلكن ما يعنيش إن الفرق <b>مهم للمريض</b>.\nشوف حجم التأثير وConfidence interval معاها"
+    },
+    {
+      "title": "كيف تلقى مشرف",
+      "body": "اختار دكتور يخدم في مجال يعجبك، وابعتله رسالة قصيرة:\nشن تبي تتعلم، شن تقدر تدير، وقداش وقتك.\nكون جاد ومنتظم، والمشرف الباهي يفتحلك أبواب 🚪"
+    }
+  ],
+  "summary": [
+    {
+      "title": "طبقات Epidermis",
+      "body": "من تحت لفوق:\n<b>Basale</b>: خلايا تنقسم + melanocytes + Merkel\n<b>Spinosum</b>: أسمك طبقة + Langerhans\n<b>Granulosum</b>: keratohyaline + lamellar granules\n<b>Lucidum</b>: في الجلد السميك بس\n<b>Corneum</b>: keratin ميّت يتقشر"
+    },
+    {
+      "title": "مستقبلات الجلد",
+      "body": "<b>Merkel</b>: لمس خفيف (stratum basale)\n<b>Free nerve endings</b>: ألم وحرارة وحكة\n<b>Meissner</b>: dermal papillae، أطراف الأصابع\n<b>Pacinian</b>: reticular dermis + hypodermis، ضغط واهتزاز\n<b>Ruffini</b> و<b>Krause</b>: mechanoreceptors"
+    },
+    {
+      "title": "Nephron في سطور",
+      "body": "<b>Renal corpuscle</b>: glomerulus + Bowman's capsule (podocytes)\n<b>PCT</b>: brush border، acidophilic\n<b>Loop of Henle</b>: thin segment squamous\n<b>DCT</b>: lumen مفتوح، أقل acidophilia\n<b>Macula densa</b>: آخر distal straight tubule"
+    },
+    {
+      "title": "طبقات Cornea (5)",
+      "body": "1️⃣ <b>Epithelium</b>: stratified squamous non-keratinized\n2️⃣ <b>Bowman's</b>: ما تتجددش\n3️⃣ <b>Stroma</b>: 90% من السمك\n4️⃣ <b>Descemet's</b>: basement membrane للـendothelium\n5️⃣ <b>Endothelium</b>: يطلّع المية ويحافظ على الشفافية"
+    },
+    {
+      "title": "الغدد اللعابية",
+      "body": "<b>Parotid</b>: serous بحت (amylase)\n<b>Submandibular</b>: mixed، أغلبها serous\n<b>Sublingual</b>: mixed، أغلبها mucous\n<b>Serous demilune</b>: هلال serous على mucous tubule\n<b>Myoepithelial cells</b>: تنقبض وتدفع اللعاب"
+    },
+    {
+      "title": "Thymus",
+      "body": "<b>Cortex</b> غامق: T cells (thymocytes)\n<b>Medulla</b> فاتح: <b>Hassall's corpuscles</b>\n~95% من thymocytes يموتوا بapoptosis (selection)\nيضمر بعد البلوغ\nPrimary lymphoid organ مع bone marrow"
+    },
+    {
+      "title": "طبقات جدار القلب",
+      "body": "<b>Endocardium</b>: endothelium + subendocardial layer (فيها Purkinje fibers)\n<b>Myocardium</b>: أسمك طبقة، أسمك في البطينات\n<b>Epicardium</b>: visceral pericardium (mesothelium)\n<b>Cardiac skeleton</b>: dense CT حوالين الصمامات"
+    },
+    {
+      "title": "الحبل الشوكي (مقطع)",
+      "body": "<b>Grey matter</b> في النص (H):\nPosterior horn = sensory\nAnterior horn = motor\nLateral horn = autonomic\n<b>White matter</b> برا: columns فيها tracts\n<b>Central canal</b>: ependymal cells + CSF"
+    },
+    {
+      "title": "Respiratory epithelium",
+      "body": "Pseudostratified ciliated columnar + 5 أنواع خلايا:\n<b>Ciliated</b> · <b>Goblet</b> · <b>Brush</b>\n<b>Small granule (Kulchitsky)</b>: DNES\n<b>Basal</b>: stem cells\nvocal cords: stratified squamous non-keratinized"
+    },
+    {
+      "title": "Vitamins: الأساس",
+      "body": "<b>Fat-soluble</b> A, D, E, K: تحتاج bile، تتخزن، تسمم لو زادت\n<b>Water-soluble</b> B و C: ما تتخزنش، تطلع في البول\nإلا <b>B12</b>: 3–4 سنين في الكبد\nبكتيريا الأمعاء تصنع <b>K2</b> و<b>biotin</b>"
+    },
+    {
+      "title": "نقص الفيتامينات",
+      "body": "<b>A</b> → night blindness\n<b>D</b> → rickets / osteomalacia\n<b>K</b> → نزيف\n<b>B1</b> → beriberi\n<b>B3</b> → pellagra (3 Ds)\n<b>C</b> → scurvy\n<b>Folate</b> → neural tube defects"
+    },
+    {
+      "title": "أقسام Primitive gut",
+      "body": "<b>Foregut</b> → celiac trunk: لين نص duodenum، كبد، بنكرياس\n<b>Midgut</b> → SMA: لين ثلثين transverse colon\n<b>Hindgut</b> → IMA: الباقي لين أعلى anal canal\nmidgut متصل بyolk sac بvitelline duct"
+    },
+    {
+      "title": "عيوب المريء والمعدة",
+      "body": "<b>Atresia</b>: فشل recanalization → polyhydramnios\n<b>TEF</b>: عيب في tracheo-oesophageal septum\n<b>Achalasia</b>: ما فيش ganglion cells (neural crest)\n<b>Pyloric stenosis</b>: قيء قوي بعد أسابيع من الولادة"
+    },
+    {
+      "title": "أعصاب الطرف العلوي وإصاباتها",
+      "body": "<b>Axillary</b>: surgical neck → ضعف deltoid\n<b>Radial</b>: spiral groove → wrist drop\n<b>Median</b>: carpal tunnel → تنميل وضعف thenar\n<b>Ulnar</b>: ورا medial epicondyle → claw hand\n<b>Long thoracic</b> → winged scapula"
+    }
   ]
 }
