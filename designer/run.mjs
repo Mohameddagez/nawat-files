@@ -121,6 +121,26 @@ async function challenge() {
   if (!DRY) state.chalN++;
 }
 
+// ── السلاسل (designer/series.json): USMLE · PLAB · البحث العلمي بالدور، حلقة كل يوم من الساعة 1 الظهر ──
+async function series() {
+  const S = JSON.parse(fs.readFileSync(path.join(DIR, "series.json"), "utf8"));
+  const keys = Object.keys(S.meta);
+  state.ser = state.ser || {};
+  // نختاروا السلسلة اللي دورها، ونتخطّوا اللي كملت
+  let key = null;
+  for (let i = 0; i < keys.length; i++) {
+    const k = keys[((state.serN || 0) + i) % keys.length];
+    if ((state.ser[k] || 0) < S[k].length) { key = k; break; }
+  }
+  if (!key) { console.log("series: كملوا الكل"); state.done["series:" + ymd] = "end"; return; }
+  const m = S.meta[key], n = state.ser[key] || 0, x = S[key][n], total = S[key].length;
+  const data = { mode: "fact", theme: m.theme, chip: `${m.emoji} سلسلة ${m.name}`, sub: `الحلقة ${n + 1} من ${total}`, title: x.title, subtitle: "", body: x.body };
+  const next = n + 1 < total ? "\n\n<i>📌 تابع السلسلة، الحلقة الجاية قريب</i>" : "\n\n<i>✅ آخر حلقة في السلسلة</i>";
+  const caption = `${m.emoji} <b>سلسلة ${m.name}</b> · ${n + 1}/${total}\n\n<b>${x.title}</b>\n\n${x.body}${next}\n\n${footer(["نواة_الطب", m.tag])}`;
+  await publish("series:" + ymd, data, caption.slice(0, 1024));
+  if (!DRY) { state.ser[key] = n + 1; state.serN = (keys.indexOf(key) + 1) % keys.length; }
+}
+
 // ── منشورات من عندنا (designer/queue/*.json) ────────
 // { "id": "...", "at": "2026-12-04T18:00" (وقت ليبيا، اختياري), "text": "HTML", "tags": ["..."],
 //   "card": { "theme", "chip", "sub", "title", "subtitle", "body" } (اختياري: تنزل صورة مصممة), "silent": true }
@@ -157,6 +177,7 @@ try {
   if (due("week:" + ymd, wday === 6 && hour >= 9)) await week();
   if (due("challenge:" + ymd, wday === 3 && hour >= 18)) await challenge();
   if (due("fact:" + ymd, wday !== 5 && dayN % 2 === 0 && hour >= 16)) await fact();
+  if (due("series:" + ymd, hour >= 13)) await series();
   if (!FORCE || FORCE === "queue") await queue();
 } finally {
   if (browser) await browser.close();
