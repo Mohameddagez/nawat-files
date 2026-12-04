@@ -1,7 +1,7 @@
 # جالب الملفات: حساب تيليجرام يقرا القنوات، ولما ينزل ملف (PDF/PowerPoint/Word/ZIP/صور كملف/فويس/صوتيات دراسية)
 # يحمّله، والبوت @med2006bot ينشره في @nawat_altib بنفس شكل الناقل.
 # يخدم على GitHub Actions كل 10 دقايق. الحالة (آخر رسالة شفناها + الملفات اللي نزلت) في state.json
-import asyncio, html, json, os, re, sys, time
+import asyncio, html, json, os, random, re, sys, time
 import requests
 from telethon import TelegramClient
 from telethon.sessions import StringSession
@@ -79,6 +79,14 @@ def file_info(m, text=""):
     return {"name": name or f"file{ext}", "size": d.size, "ext": ext, "kind": kind}
 
 
+# لمسة منّا: تعليق قصير تحت بعض الملفات
+TOUCHES = {
+    "doc": ["📥 احفظه عندك قبل ما يضيع", "📖 مذاكرة موفقة", "🔖 فاد زميلك وبعتهوله"],
+    "zip": ["📥 فكّه وشوف المحتوى", "🗂 احفظه عندك"],
+    "img": ["🔍 كبّر الصورة تبان التفاصيل", "📥 احفظها عندك"],
+    "voice": ["🎧 اسمعه وانت مروّح", "📝 دوّن الملاحظات المهمة"],
+    "audio": ["🎧 اسمعه وانت مروّح", "📝 دوّن الملاحظات المهمة"],
+}
 SEND = {"voice": ("sendVoice", "voice"), "audio": ("sendAudio", "audio")}  # الباقي sendDocument
 
 
@@ -102,10 +110,11 @@ def caption_for(text, src, kind="doc"):
     foot = footer(tag)
     body = html.escape(clean_caption(text, src))
     head = "" if body and EMOJI_START.match(body) else title
-    room = 1024 - len(foot) - len(head) - 8
+    touch = f"<i>{random.choice(TOUCHES[kind])}</i>" if random.random() < 0.4 else ""
+    room = 1024 - len(foot) - len(head) - len(touch) - 10
     if len(body) > room:
         body = body[: room - 1].rstrip() + "…"
-    return "\n\n".join(x for x in (head, body, foot) if x)
+    return "\n\n".join(x for x in (head, body, touch, foot) if x)
 
 
 def bot(method, data=None, files=None):
