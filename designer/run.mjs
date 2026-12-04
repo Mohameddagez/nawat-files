@@ -1,0 +1,132 @@
+// مصمم «نواة الطب»: يخدم كل ساعة على GitHub Actions، ويقرر وحده شن يصمم وينزّل:
+//  • بطاقة معلومة/نصيحة/احفظها: يوم إيه ويوم لا من الساعة 4 العشية (ليبيا)، مش الجمعة
+//  • «أسبوعك» السبت من الساعة 9 الصبح: امتحانات ومواعيد الأيام السبعة الجاية (لو فيه)
+//  • «تحدي الأسبوع» الأربعاء من الساعة 6 العشية: بطاقة + استطلاع مشاركة
+// node designer/run.mjs [--dry] [--force fact|week|challenge] [--out dir]
+import fs from "fs";
+import path from "path";
+import { fileURLToPath, pathToFileURL } from "url";
+import puppeteer from "puppeteer-core";
+
+const DIR = path.dirname(fileURLToPath(import.meta.url));
+const STATE = path.join(DIR, "..", "design-state.json");
+const TARGET = "@nawat_altib";
+const SITE = "https://nawat-altib.pages.dev";
+const RELAY = "https://nawat-relay.dagez2006.workers.dev";
+const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
+const DRY = process.argv.includes("--dry"), FORCE = arg("--force"), OUT = arg("--out");
+
+const footer = (tags) => `━━━━━━━━━━━━━━\n${tags.map((t) => "#" + t).join(" ")}\n📲 تابعنا: @nawat_altib\n🌐 الموقع: <a href="${SITE}">nawat-altib.pages.dev</a>\n⠀`;
+const strip = (h) => h.replace(/<[^>]+>/g, "");
+
+// وقت ليبيا (UTC+2)
+const now = new Date(Date.now() + 2 * 3600000);
+const ymd = now.toISOString().slice(0, 10), hour = now.getUTCHours(), wday = now.getUTCDay(); // 0 = الأحد
+const dayN = Math.floor(now.getTime() / 86400000);
+
+const state = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, "utf8")) : { done: {}, factN: 0, chalN: 0 };
+const { OWN, SUBJECTS } = JSON.parse(fs.readFileSync(path.join(DIR, "posts.json"), "utf8"));
+
+const THEME = { anatomy: "gold", embryo: "plum", bio: "teal", physio: "blue", histo: "plum" };
+const KIND = { tip: "📌 نصيحة مذاكرة", fact: "💡 معلومة", mn: "🧠 احفظها" };
+const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+const WD = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+
+const CHALLENGES = [
+  { title: "تحدي 7 أيام Active recall", body: "كل يوم اختار موضوع واحد، سكّر الشيت، واكتب كل اللي تتذكره.\nبعدها قارن وصلّح بالأحمر.", steps: ["موضوع واحد في اليوم", "ورقة فاضية بلا شيت", "صلّح وراجع الأحمر بكرة"] },
+  { title: "تحدي «ارسمها» ✍️", body: "الأناتومي يتحفظ بالرسم.\nهالأسبوع ارسم بيدك 3 رسومات من المنهج بلا ما تنقل.", steps: ["الضفيرة العضدية Brachial plexus", "عضلات Rotator cuff", "عظام الرسغ Carpal bones"] },
+  { title: "تحدي ساعتين بلا تليفون 📵", body: "كل يوم ساعتين مذاكرة والتليفون في حجرة ثانية.\nالتركيز العميق يختصر عليك نص الوقت.", steps: ["حدد الساعتين من الصبح", "التليفون بعيد وصامت", "راحة 10 د بين الساعتين"] },
+  { title: "تحدي سؤال اليوم 🧠", body: "جاوب على «سؤال اليوم» كل ليلة الساعة 9 لمدة أسبوع كامل.\nوشوف الشرح حتى لو جاوبت صح.", steps: ["فعّل الإشعارات", "جاوب قبل ما تشوف الإجابة", "اكتب الغلطات في ورقة"] },
+  { title: "تحدي «لخّصها في صفحة» 📄", body: "اختار محاضرة وحدة ولخّصها في صفحة وحدة بس.\nاللي ما يدخلش في الصفحة، مش هو الأساس.", steps: ["محاضرة وحدة", "صفحة وحدة بخط إيدك", "راجع منها ليلة الامتحان"] },
+  { title: "تحدي «اشرحها لزميلك» 🗣", body: "اشرح موضوع لزميلك في 5 دقايق بكلام بسيط.\nلو تلخبطت، عرفت وين لازم تراجع.", steps: ["اختار موضوع صعب", "اشرحه في 5 دقايق", "خلّيه يسألك سؤالين"] },
+  { title: "تحدي النوم بدري 🌙", body: "أسبوع كامل تنام قبل الساعة 12.\nالنوم هو اللي يثبّت اللي ذاكرته في النهار.", steps: ["التليفون بعيد 11:30", "نفس وقت الصحيان", "لاحظ الفرق في التركيز"] },
+  { title: "تحدي مراجعة الأسبوع 🔁", body: "آخر الأسبوع خصّص ساعة تراجع فيها كل اللي خديته.\nمراجعة صغيرة كل أسبوع أحسن من مراجعة كبيرة قبل الامتحان.", steps: ["ساعة وحدة بس", "عناوين وملاحظات سريعة", "علّم اللي محتاج تعاوده"] },
+];
+
+async function bot(method, fields, file) {
+  const fd = new FormData();
+  for (const [k, v] of Object.entries(fields)) fd.append(k, typeof v === "string" ? v : JSON.stringify(v));
+  if (file) fd.append(file.field, new Blob([file.data], { type: "image/png" }), file.name);
+  const r = await fetch(`https://api.telegram.org/bot${process.env.BOT_TOKEN}/${method}`, { method: "POST", body: fd });
+  const j = await r.json();
+  if (!j.ok) throw new Error(`${method}: ${j.description}`);
+  return j.result;
+}
+
+let browser;
+async function render(data) {
+  browser = browser || await puppeteer.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome", headless: true, args: ["--no-sandbox", "--hide-scrollbars", "--force-color-profile=srgb"] });
+  const p = await browser.newPage();
+  await p.setViewport({ width: 540, height: 675, deviceScaleFactor: 2 });
+  await p.goto(pathToFileURL(path.join(DIR, "design.html")).href, { waitUntil: "networkidle0" });
+  await p.evaluate((d) => window.render(d), data);
+  const png = await p.screenshot({ type: "png" });
+  await p.close();
+  return png;
+}
+
+async function publish(key, data, caption, after) {
+  const png = await render(data);
+  if (OUT) { fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, key.split(":")[0] + ".png"), png); }
+  console.log("→", key, data.title);
+  if (DRY) return;
+  const m = await bot("sendPhoto", { chat_id: TARGET, caption, parse_mode: "HTML", disable_notification: "true" }, { field: "photo", data: png, name: "nawat.png" });
+  try { await bot("setMessageReaction", { chat_id: TARGET, message_id: String(m.message_id), reaction: [{ type: "emoji", emoji: "❤" }] }); } catch {}
+  if (after) await after(m);
+  state.done[key] = m.message_id;
+}
+
+// ── بطاقة معلومة/نصيحة ─────────────────────────────
+async function fact() {
+  const x = OWN[state.factN % OWN.length];
+  const lines = x.t.split("\n");
+  const first = strip(lines[0]).trim();
+  const titled = first.length <= 34 && lines.length > 1;
+  const s = x.s && SUBJECTS[x.s];
+  const data = { mode: "fact", theme: x.s ? THEME[x.s] : "teal", chip: KIND[x.k], sub: s ? `${s.emoji} ${s.name}` : "",
+    title: titled ? first : KIND[x.k].slice(2).trim(), subtitle: titled ? "" : "من نواة الطب 🧬", body: (titled ? lines.slice(1) : lines).join("\n") };
+  const caption = `${KIND[x.k].slice(0, 2)} <b>${KIND[x.k].slice(2).trim()}</b>${s ? ` · ${s.name} ${s.emoji}` : ""}\n\n${x.t}\n\n${footer(["نواة_الطب", x.k === "tip" ? "نصيحة" : "معلومة"])}`;
+  await publish("fact:" + ymd, data, caption.slice(0, 1024));
+  if (!DRY) state.factN++;
+}
+
+// ── أسبوعك ─────────────────────────────────────────
+async function week() {
+  const r = await fetch(RELAY + "/events");
+  const { events = [] } = await r.json();
+  const toMs = (d) => Date.parse(d + "T00:00:00Z");
+  const t0 = toMs(ymd);
+  const list = events.filter((e) => toMs(e.d) >= t0 && toMs(e.d) - t0 <= 6 * 86400000).slice(0, 6);
+  if (!list.length) { console.log("week: ما فيش مواعيد"); state.done["week:" + ymd] = "empty"; return; }
+  const cd = (n) => (n === 0 ? "اليوم ⏰" : n === 1 ? "بكرة" : n === 2 ? "بعد بكرة" : `باقي ${n} أيام`);
+  const evs = list.map((e) => {
+    const d = new Date(toMs(e.d)), n = Math.round((toMs(e.d) - t0) / 86400000);
+    return { day: String(d.getUTCDate()), mon: MONTHS[d.getUTCMonth()], title: (e.title || "").slice(0, 70), note: `${WD[d.getUTCDay()]}${e.t ? " · " + e.t : ""} · ${cd(n)}` };
+  });
+  const data = { mode: "week", theme: "blue", chip: "🗓 أسبوعك", sub: `${evs.length} ${evs.length > 2 ? "مواعيد" : "موعد"}`, title: "الأسبوع هذا", subtitle: "امتحاناتك ومواعيدك في نظرة وحدة 👀", events: evs };
+  const caption = `🗓 <b>أسبوعك في نواة الطب</b>\n\n${evs.map((e) => `▫️ ${e.title.replace(/</g, "&lt;")} · <i>${e.note}</i>`).join("\n")}\n\n⏳ العد التنازلي كامل على <a href="${SITE}/#soon">الموقع</a>\n\n${footer(["نواة_الطب", "مواعيد"])}`;
+  await publish("week:" + ymd, data, caption.slice(0, 1024));
+}
+
+// ── تحدي الأسبوع ────────────────────────────────────
+async function challenge() {
+  const c = CHALLENGES[state.chalN % CHALLENGES.length];
+  const data = { mode: "challenge", theme: "gold", chip: "🎯 تحدي الأسبوع", sub: "فعالية", title: c.title, subtitle: "", body: c.body, steps: c.steps };
+  const caption = `🎯 <b>تحدي الأسبوع: ${c.title}</b>\n\n${c.body}\n\n${c.steps.map((s, i) => `${i + 1}️⃣ ${s}`).join("\n")}\n\nمعانا؟ صوّت تحت 👇\n\n${footer(["نواة_الطب", "تحدي_الأسبوع"])}`;
+  await publish("challenge:" + ymd, data, caption.slice(0, 1024), async () => {
+    await bot("sendPoll", { chat_id: TARGET, question: "داخل معانا في التحدي؟ 💪", options: [{ text: "إيه، داخل 🔥" }, { text: "نجرّب 👀" }, { text: "مش هالمرة" }], is_anonymous: "true", disable_notification: "true" });
+  });
+  if (!DRY) state.chalN++;
+}
+
+const due = (key, ok) => FORCE === key.split(":")[0] || (!FORCE && ok && !state.done[key] && hour < 23);
+try {
+  if (due("week:" + ymd, wday === 6 && hour >= 9)) await week();
+  if (due("challenge:" + ymd, wday === 3 && hour >= 18)) await challenge();
+  if (due("fact:" + ymd, wday !== 5 && dayN % 2 === 0 && hour >= 16)) await fact();
+} finally {
+  if (browser) await browser.close();
+  // نخلّوا آخر 60 مفتاح بس
+  state.done = Object.fromEntries(Object.entries(state.done).slice(-60));
+  if (!DRY) fs.writeFileSync(STATE, JSON.stringify(state, null, 1));
+}

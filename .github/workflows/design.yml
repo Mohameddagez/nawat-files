@@ -1,0 +1,32 @@
+name: المصمم
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: state
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: خط الإيموجي
+        run: sudo apt-get install -y -qq fonts-noto-color-emoji > /dev/null
+      - run: npm install --no-save --no-audit --no-fund puppeteer-core@23
+      - run: node designer/run.mjs
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHROME: /usr/bin/google-chrome
+      - name: حفظ الحالة
+        run: |
+          git config user.name "nawat-files"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add design-state.json
+          git diff --cached --quiet || (git commit -m "design state" && git pull --rebase -q && git push)
