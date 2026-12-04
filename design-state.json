@@ -1,7 +1,8 @@
 {
  "done": {
   "q:2026-12-04-jadid": 230,
-  "series:2026-12-04": 231
+  "series:2026-12-04": 231,
+  "series:2026-12-04b": 238
  },
  "factN": 0,
  "chalN": 0,
@@ -9,7 +10,8 @@
   "q:2026-12-04-jadid": 230
  },
  "ser": {
-  "summary": 1
+  "summary": 1,
+  "usmle": 1
  },
- "serN": 1
+ "serN": 2
 }
