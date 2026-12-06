@@ -8,7 +8,8 @@
   "q:2026-12-05-zidni-ilma": 279,
   "fact:2026-12-05": 287,
   "series:2026-12-05b": 291,
-  "series:2026-12-06": 342
+  "series:2026-12-06": 342,
+  "series:2026-12-06b": 364
  },
  "factN": 1,
  "chalN": 0,
@@ -18,9 +19,9 @@
  },
  "ser": {
   "summary": 2,
-  "usmle": 1,
+  "usmle": 2,
   "plab": 1,
   "research": 1
  },
- "serN": 1
+ "serN": 2
 }
