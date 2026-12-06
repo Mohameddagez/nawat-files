@@ -35,6 +35,12 @@
       "emoji": "🧬",
       "theme": "crimson",
       "tag": "أمراض_غريبة"
+    },
+    "mn": {
+      "name": "احفظها بترميز",
+      "emoji": "🧠",
+      "theme": "teal",
+      "tag": "ترميز"
     }
   },
   "usmle": [
@@ -281,6 +287,38 @@
     {
       "title": "أول عملية بلا وجع",
       "body": "قبل التخدير، الجرّاح الشاطر هو اللي يكمّل في دقايق\n1846: <b>William Morton</b> خدّر مريض بالـ<b>ether</b> في مستشفى Massachusetts\nالجرّاح شال ورم من رقبته والمريض ما حسّش بشي\nالقاعة صار اسمها <b>Ether Dome</b>\nومن هنا بدا عصر الجراحة الحديثة"
+    },
+    {
+      "title": "المصباح اللي نزّل الوفيات",
+      "body": "حرب القرم 1854: <b>Florence Nightingale</b> وصلت لمستشفى الجنود\nأغلب الوفيات من العدوى والوساخة، مش من الجروح\nنظّفت، وهوّت، وحسّنت الأكل والمية\nوسجّلت الأرقام ورسمتها في مخطط مشهور (rose diagram)\nفصارت رائدة التمريض الحديث واستعمال الإحصاء في الصحة"
+    },
+    {
+      "title": "لقاح الكلب ونجاة طفل",
+      "body": "1885: طفل اسمه <b>Joseph Meister</b> عضّه كلب مسعور\nالسعار وقتها يعني الموت\n<b>Louis Pasteur</b> عطاه سلسلة حقن من لقاح جرّبه على الحيوانات\nالطفل نجا\nوPasteur هو اللي ثبّت فكرة إن الجراثيم تسبب الأمراض"
+    },
+    {
+      "title": "أول زراعة قلب",
+      "body": "كيب تاون 1967: <b>Christiaan Barnard</b> زرع أول قلب بشري لمريض اسمه <b>Louis Washkansky</b>\nالقلب خدم، والمريض عاش 18 يوم\nمات من التهاب رئوي، لأن أدوية منع الرفض أضعفت مناعته\nتوا زراعة القلب عملية معروفة، وكثير يعيشوا بعدها أكثر من 10 سنين"
+    },
+    {
+      "title": "كوخ وعدو اسمه السل",
+      "body": "24 مارس 1882: <b>Robert Koch</b> أعلن إنه لقى سبب السل: <b>Mycobacterium tuberculosis</b>\nوقتها السل من أكثر الأمراض اللي تقتل في أوروبا\nونفس التاريخ صار <b>اليوم العالمي للسل</b>\nوخذا نوبل 1905"
+    },
+    {
+      "title": "ابن سينا والقانون",
+      "body": "<b>ابن سينا</b> (القرن 11) كتب «<b>القانون في الطب</b>»\nموسوعة جمعت طب زمانه ورتّبته\nترجموه لللاتيني وقعد مرجع في جامعات أوروبا قرون\nوكتب على العدوى، والحجر الصحي، وتجربة الأدوية"
+    },
+    {
+      "title": "تقدر تسجّل الشمس؟",
+      "body": "شلل الأطفال كان يرعب العالم في الأربعينات والخمسينات\n1955 أعلنوا نجاح لقاح <b>Jonas Salk</b>\nلما سألوه: من يملك براءة الاختراع؟\nقال: «الناس… تقدر تسجّل براءة اختراع للشمس؟»\nوبعده جا لقاح <b>Sabin</b> اللي ينعطى بالفم"
+    },
+    {
+      "title": "صورة 51 وسلّم الـDNA",
+      "body": "1953: <b>Watson</b> و<b>Crick</b> نشروا شكل الـDNA: سلّم ملفوف (double helix)\nمن أهم أدلتهم صورة بالأشعة السينية اسمها <b>Photo 51</b>\nصوّرها فريق <b>Rosalind Franklin</b>\nنوبل 1962 مشت لـWatson وCrick وWilkins\nوFranklin ماتت 1958، وتوا اسمها معروف بدورها"
+    },
+    {
+      "title": "الطبيب اللي عدّ النبض",
+      "body": "زمان الأطباء يحسوا النبض من غير ما يقيسوه بالضبط\nالقرن 18: <b>John Floyer</b> صمّم ساعة جيب خاصة\nتعدّ النبض في دقيقة كاملة\nومن هنا بدا قياس النبض بالأرقام\nحاجة بسيطة توا، لكنها كانت خطوة كبيرة"
     }
   ],
   "rare": [
@@ -339,6 +377,84 @@
     {
       "title": "متلازمة المستذئب",
       "body": "<b>Congenital hypertrichosis</b>\nشعر كثيف يغطي الوجه والجسم من الولادة\nنادرة جداً: حالات قليلة مسجّلة في التاريخ\nزمان كانوا يعرضوهم في السيرك، ظلم كبير\nتوا يتعالج بإزالة الشعر، والمهم الدعم النفسي"
+    },
+    {
+      "title": "Moyamoya: نفخة دخان",
+      "body": "تضيّق تدريجي في نهاية الـ<b>internal carotid arteries</b>\nالدماغ يكوّن أوعية جانبية صغيرة كثيرة\nفي الـangiography تبان كأنها نفخة دخان (moyamoya باليابانية)\nيسبب جلطات عند الأطفال ونزيف عند الكبار\nأكثر في اليابان وشرق آسيا"
+    },
+    {
+      "title": "Marfan: طويل وصوابعه طويلة",
+      "body": "طفرة في <b>FBN1</b> (fibrillin-1)، autosomal dominant\nطول، أطراف وصوابع طويلة (arachnodactyly)، مفاصل لينة\nعدسة العين تزحزح لفوق (<b>ectopia lentis</b>)\nالخطر الأكبر: توسّع وتمزّق الأبهر (<b>aortic dissection</b>)\nسؤال كلاسيكي في امتحانات الكولاجين والأنسجة الضامة"
+    },
+    {
+      "title": "Ehlers-Danlos: جلد يتمطط",
+      "body": "مجموعة أمراض فيها خلل في <b>الكولاجين</b>\nجلد يتمطط زيادة، ومفاصل ترتخي وتطلع من بلاصتها\nالجروح تبرا بندوب رقيقة\nبعض الأنواع (vascular) تعرّض الأوعية للتمزق\nتذكّرك ليش الكولاجين مهم في الهستولوجي"
+    },
+    {
+      "title": "بول ريحته شراب القيقب",
+      "body": "<b>Maple syrup urine disease</b>\nنقص إنزيم <b>branched-chain α-ketoacid dehydrogenase</b>\nتتجمع Leucine وIsoleucine وValine\nالمولود: رضاعة ضعيفة، تشنجات، وبول ريحته حلوة\nالعلاج: أكل قليل في الأحماض الأمينية هذي، وB1 يفيد بعض الحالات"
+    },
+    {
+      "title": "PKU: فحص الكعب يحميه",
+      "body": "<b>Phenylketonuria</b>: نقص <b>phenylalanine hydroxylase</b>\nالـphenylalanine يتجمع ويضر الدماغ\nريحة عفنة (musty) وتأخر عقلي لو ما تعالجش\nيتكشف بفحص المواليد (فحص الكعب)\nالعلاج: أكل قليل في phenylalanine، وتجنّب aspartame"
+    },
+    {
+      "title": "حساسية من المية!",
+      "body": "<b>Aquagenic urticaria</b>\nطفح وحكة بعد ما الجلد يلمس المية، حتى العرق والدموع\nبغض النظر عن حرارة المية\nنادرة جداً: حالات قليلة مسجّلة\nالسبب مش مفهوم كامل، والـantihistamines تخفف"
+    },
+    {
+      "title": "ريحة سمك ما تروحش",
+      "body": "<b>Trimethylaminuria</b> (fish odor syndrome)\nنقص إنزيم <b>FMO3</b> في الكبد\nمادة <b>trimethylamine</b> ما تتكسرش وتطلع في العرق والنفس والبول\nالجسم سليم لكن المعاناة نفسية واجتماعية\nتقليل أكلات معينة (البيض، بعض الأسماك) يخفف"
+    }
+  ],
+  "mn": [
+    {
+      "title": "أسماء الأعصاب القحفية الـ12",
+      "body": "<b>Oh Oh Oh To Touch And Feel Very Good Velvet AH</b>\nOlfactory · Optic · Oculomotor · Trochlear\nTrigeminal · Abducens · Facial\nVestibulocochlear · Glossopharyngeal · Vagus\nAccessory · Hypoglossal"
+    },
+    {
+      "title": "حسّي ولا حركي؟",
+      "body": "<b>Some Say Marry Money But My Brother Says Big Brains Matter More</b>\nS = Sensory · M = Motor · B = Both\nبنفس ترتيب الأعصاب من I لـXII\nI, II, VIII حسّية\nV, VII, IX, X مختلطة"
+    },
+    {
+      "title": "عظام الرسغ الثمانية",
+      "body": "<b>Some Lovers Try Positions That They Can't Handle</b>\nالصف القريب (من برّا لجوّا): Scaphoid · Lunate · Triquetrum · Pisiform\nالصف البعيد: Trapezium · Trapezoid · Capitate · Hamate\n<b>Scaphoid</b> أكثر واحد ينكسر"
+    },
+    {
+      "title": "عضلات الـRotator cuff",
+      "body": "<b>SITS</b>\nSupraspinatus · Infraspinatus · Teres minor · Subscapularis\nالـsupraspinatus يبدا الـabduction (أول 15 درجة)\nوهو أكثر واحد يتمزّق"
+    },
+    {
+      "title": "أجزاء الـBrachial plexus",
+      "body": "<b>Randy Travis Drinks Cold Beer</b>\nRoots (C5–T1) · Trunks · Divisions · Cords · Branches\n3 trunks: upper · middle · lower\n3 cords: lateral · posterior · medial"
+    },
+    {
+      "title": "طبقات الـepidermis",
+      "body": "<b>Come Let's Get Sun Burned</b> (من فوق لتحت)\nCorneum · Lucidum · Granulosum · Spinosum · Basale\n<b>Lucidum</b> موجودة بس في الجلد الغليظ (الكف والقدم)\nالـbasale فيها الخلايا اللي تنقسم"
+    },
+    {
+      "title": "طبقات فروة الراس",
+      "body": "<b>SCALP</b>\nSkin · Connective tissue · Aponeurosis · Loose areolar tissue · Pericranium\nالـ<b>loose areolar</b> هي الطبقة الخطيرة: العدوى تنتشر فيها\nأول 3 طبقات ملتصقين مع بعض"
+    },
+    {
+      "title": "ترتيب كريات الدم البيضاء",
+      "body": "<b>Never Let Monkeys Eat Bananas</b> (من الأكثر للأقل)\nNeutrophils · Lymphocytes · Monocytes · Eosinophils · Basophils\nNeutrophils حوالي 40–70%\nBasophils أقل من 1%"
+    },
+    {
+      "title": "أماكن سماع صمامات القلب",
+      "body": "<b>All People Enjoy Time Magazine</b>\n<b>A</b>ortic: الحيز الوربي التاني يمين\n<b>P</b>ulmonary: الحيز التاني يسار\n<b>E</b>rb's point: الحيز الثالث يسار\n<b>T</b>ricuspid: الرابع/الخامس يسار القص\n<b>M</b>itral: الخامس، خط منتصف الترقوة (apex)"
+    },
+    {
+      "title": "عصب الحجاب الحاجز",
+      "body": "<b>C3, 4, 5 keeps the diaphragm alive</b>\nالـ<b>phrenic nerve</b> من C3 وC4 وC5\nإصابة النخاع فوق C3 = وقف التنفس\nوجع الحجاب ممكن يحسّه المريض في الكتف (referred pain)"
+    },
+    {
+      "title": "الفيتامينات اللي تذوب في الدهون",
+      "body": "<b>ADEK</b>\nA · D · E · K\nتتخزّن في الجسم، فزيادتها ممكن تسمّم (خصوصاً A وD)\nامتصاصها يحتاج دهون وصفراء\nفي أمراض سوء الامتصاص تنقص كلها"
+    },
+    {
+      "title": "Pellagra: الـ4 Ds",
+      "body": "نقص <b>niacin (B3)</b>\n<b>D</b>ermatitis · <b>D</b>iarrhoea · <b>D</b>ementia · (<b>D</b>eath)\nالطفح في الأماكن اللي تشوفها الشمس\nيجي مع الاعتماد على الذرة، ومع Hartnup disease وcarcinoid"
     }
   ]
 }
