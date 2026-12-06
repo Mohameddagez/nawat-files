@@ -54,6 +54,14 @@ async function bot(method, fields, file) {
   return j.result;
 }
 
+// ستيكر القناة بعد كل منشور (يتسجّل في الناقل /sticker)؛ لو مش مسجّل ما يصير شي
+let STICKER;
+async function stick() {
+  if (DRY) return;
+  if (STICKER === undefined) STICKER = await fetch("https://nawat-relay.dagez2006.workers.dev/sticker?get=1").then((r) => r.json()).then((j) => j.id || "").catch(() => "");
+  if (STICKER) try { await bot("sendSticker", { chat_id: TARGET, sticker: STICKER, disable_notification: "true" }); } catch (e) { console.log("sticker:", e.message); }
+}
+
 let browser;
 async function render(data) {
   browser = browser || await puppeteer.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome", headless: true, args: ["--no-sandbox", "--hide-scrollbars", "--force-color-profile=srgb"] });
@@ -74,6 +82,7 @@ async function publish(key, data, caption, after) {
   const m = await bot("sendPhoto", { chat_id: TARGET, caption, parse_mode: "HTML", disable_notification: "true" }, { field: "photo", data: png, name: "nawat.png" });
   try { await bot("setMessageReaction", { chat_id: TARGET, message_id: String(m.message_id), reaction: [{ type: "emoji", emoji: "❤" }] }); } catch {}
   if (after) await after(m);
+  await stick();
   state.done[key] = m.message_id;
 }
 
@@ -164,6 +173,7 @@ async function queue() {
     } else if (!DRY) {
       const m = await bot("sendMessage", { chat_id: TARGET, text: caption, parse_mode: "HTML", disable_notification: silent, link_preview_options: { is_disabled: true } });
       try { await bot("setMessageReaction", { chat_id: TARGET, message_id: String(m.message_id), reaction: [{ type: "emoji", emoji: "❤" }] }); } catch {}
+      await stick();
       state.done[key] = m.message_id;
     }
     // سجل دايم للطابور (done يتقص لآخر 60)

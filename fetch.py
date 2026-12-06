@@ -161,8 +161,25 @@ def bot(method, data=None, files=None):
     return j["result"]
 
 
+def sticker_id():
+    # ستيكر القناة (يتسجّل في الناقل /sticker)؛ لو مش مسجّل ما نبعتوش شي
+    try:
+        return requests.get("https://nawat-relay.dagez2006.workers.dev/sticker?get=1", timeout=20).json().get("id", "")
+    except Exception:
+        return ""
+
+
+def stick(sid):
+    if sid and not DRY:
+        try:
+            bot("sendSticker", {"chat_id": TARGET, "sticker": sid, "disable_notification": "true"})
+        except Exception as e:
+            print("sticker:", e)
+
+
 async def main():
     st = load()
+    sid = sticker_id()
     client = TelegramClient(StringSession(os.environ["TG_SESSION"]), int(os.environ["TG_API_ID"]), os.environ["TG_API_HASH"])
     await client.connect()
     if not await client.is_user_authorized():
@@ -186,6 +203,7 @@ async def main():
         new = sorted((m for m in msgs if m.id > last), key=lambda m: m.id)
         # كلام الألبوم (مجموعة ملفات) يكون على وحدة منهم بس
         group_text, group_used, used = {}, set(), set()
+        sent_here = 0  # ملفات نزلت من هالقناة في الدورة هذي: ستيكر واحد بعدهم
         for m in new:
             if m.grouped_id and m.message:
                 group_text.setdefault(m.grouped_id, m.message)
@@ -230,7 +248,10 @@ async def main():
                     if nk:
                         st["seen"].append(nk)
                     budget -= 1
+                    sent_here += 1
             st["last"][src] = m.id
+        if sent_here:
+            stick(sid)
     await client.disconnect()
     if not DRY:
         save(st)
