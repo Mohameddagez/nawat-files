@@ -65,6 +65,18 @@ def save(st):
         json.dump(st, f, ensure_ascii=False, indent=1)
 
 
+# شرح من قناة تانية (كتابة ولا صوت) ما ننزلوهش (قرار المستخدم 2026-12-06)؛ الشيتات والملخصات والسلايدات والأسئلة تقعد
+EXPLAIN_NAME = re.compile(r"شرح|تفريغ|ريكورد|record|explain", re.I)
+TRANSCRIPT = re.compile(r"تفريغ|ريكورد|record", re.I)  # تفريغ/تسجيل شرح: ما ينزلش حتى لو فيه «محاضرة»
+SOURCE_NAME = re.compile(r"شيت|ملخص|سلايد|محاضر|lecture|slide|summary|sheet|note|اسئل|أسئل|بنك|امتحان|past|mcq|كتاب|book|مرجع|جدول|lab|عملي", re.I)
+EXPLAIN_TEXT = re.compile(r"(^|\s)(شرح|نشرح|بشرح|يعني|بمعنى|المقصود|الفكرة|نلاحظ|خلينا|نفهم|ببساطة|مثلا|مثال|نستنتج|تعريف)(?=\s|$)")
+
+
+def explains(text):
+    t = text or ""
+    return len(EXPLAIN_TEXT.findall(t)) >= 2 or len(re.findall(r"[A-Za-z]{4,}", t)) >= 8 and len(t) > 400 or len(t) > 1500
+
+
 def file_info(m, text=""):
     d = m.document
     if not d or not d.size or d.size > MAX_BYTES:
@@ -83,6 +95,9 @@ def file_info(m, text=""):
     elif ext in IMG_EXTS:
         kind = "img"
     else:
+        return None
+    # ملف شرح (اسمه ولا كلامه شرح) ومش شيت/ملخص/سلايدات: ما ينزلش
+    if TRANSCRIPT.search(name) or EXPLAIN_NAME.search(name) and not SOURCE_NAME.search(name):
         return None
     return {"name": name or f"file{ext}", "size": d.size, "ext": ext, "kind": kind}
 
@@ -216,9 +231,12 @@ async def main():
                 group_used.add(m.grouped_id)
             else:
                 text = neighbor_text(m, msgs, used)
-            if text and PIOUS.search(text):
+            expl = bool(text) and explains(text)
+            if text and (PIOUS.search(text) or expl):
                 text = ""
             info = file_info(m, text)
+            if info and info["kind"] == "img" and expl:  # صورة شرح
+                info = None
             if info and NONMED.search(info["name"] + " " + (m.message or "")):
                 print(src, m.id, "مش طبي:", info["name"])
                 info = None
