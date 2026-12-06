@@ -56,7 +56,7 @@ async function bot(method, fields, file) {
 }
 
 // ستيكر القناة بعد كل منشور (يتسجّل في الناقل /sticker)؛ لو مش مسجّل ما يصير شي
-let STICKER, lastSticker;
+let STICKER, lastSticker, postedNow = false;
 async function stick() {
   if (DRY) return;
   if (STICKER === undefined) STICKER = await fetch("https://nawat-relay.dagez2006.workers.dev/sticker?get=1").then((r) => r.json()).then((j) => j.id || "").catch(() => "");
@@ -83,12 +83,13 @@ async function publish(key, data, caption, after) {
   const m = await bot("sendPhoto", { chat_id: TARGET, caption, parse_mode: "HTML", disable_notification: "true" }, { field: "photo", data: png, name: "nawat.png" });
   try { await bot("setMessageReaction", { chat_id: TARGET, message_id: String(m.message_id), reaction: [{ type: "emoji", emoji: "❤" }] }); } catch {}
   if (after) await after(m);
+  postedNow = true;
   await stick();
   state.done[key] = m.message_id;
 }
 
 // ── بطاقة معلومة/نصيحة ─────────────────────────────
-async function fact() {
+async function fact(key = "fact:" + ymd) {
   const x = OWN[state.factN % OWN.length];
   const lines = x.t.split("\n");
   const first = strip(lines[0]).trim();
@@ -97,7 +98,7 @@ async function fact() {
   const data = { mode: "fact", theme: x.s ? THEME[x.s] : "teal", chip: KIND[x.k], sub: s ? `${s.emoji} ${s.name}` : "",
     title: titled ? first : KIND[x.k].slice(2).trim(), subtitle: titled ? "" : "من نواة الطب 🧬", body: (titled ? lines.slice(1) : lines).join("\n") };
   const caption = `${KIND[x.k].slice(0, 2)} <b>${KIND[x.k].slice(2).trim()}</b>${s ? ` · ${s.name} ${s.emoji}` : ""}\n\n${x.t}\n\n${footer(["نواة_الطب", x.k === "tip" ? "نصيحة" : "معلومة"])}`;
-  await publish("fact:" + ymd, data, caption.slice(0, 1024));
+  await publish(key, data, caption.slice(0, 1024));
   if (!DRY) state.factN++;
 }
 
@@ -166,6 +167,27 @@ async function caseAnswer() {
   (state.del = state.del || []).push({ ids: [m.message_id, lastSticker].filter(Number.isInteger), at: L.at });
   state.done["caseans:" + ymd] = m.message_id;
   L.answered = true;
+}
+// القناة ما ترقدش (قرار المستخدم 2026-12-07): لو ما نزل شي 3 ساعات بين 10 الصبح و10 بالليل، ننزّلوا حاجة من عندنا
+// (حلقة من السلاسل، ولا بطاقة معلومة بالدور). آخر منشور نقروه من صفحة القناة العامة
+const QUIET_H = 3;
+async function lastPostAge() {
+  try {
+    const h = await fetch("https://t.me/s/nawat_altib").then((r) => r.text());
+    const times = [...h.matchAll(/datetime="([^"]+)"/g)].map((m) => Date.parse(m[1])).filter(Boolean);
+    return times.length ? (Date.now() - Math.max(...times)) / 3600e3 : 0;
+  } catch { return 0; }
+}
+async function filler() {
+  const age = await lastPostAge();
+  console.log("filler: آخر منشور من", age.toFixed(1), "ساعة");
+  if (age < QUIET_H && FORCE !== "filler") return;
+  const k = "fill:" + ymd + ":" + hour;
+  state.fillN = (state.fillN || 0) + (DRY ? 0 : 1);
+  // بالدور: حلقتين سلاسل وبعدين بطاقة معلومة
+  if (state.fillN % 3 === 2) await fact(k);
+  else { await series(":f" + hour); if (!postedNow && !DRY) await fact(k); }  // السلاسل كملت: بطاقة
+  if (!DRY) state.done[k] = 1;
 }
 async function sweep() {
   if (DRY || !(state.del || []).length) return;
@@ -244,6 +266,7 @@ try {
   if (due("series:" + ymd, hour >= 11)) await series();
   else if (due("series:" + ymd + "b", hour >= 17)) await series("b");
   if (!FORCE || FORCE === "queue") await queue();
+  if (FORCE === "filler" || (!FORCE && !postedNow && hour >= 10 && hour < 22)) await filler();
 } finally {
   if (browser) await browser.close();
   // نخلّوا آخر 60 مفتاح بس
