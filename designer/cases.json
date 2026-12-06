@@ -1,0 +1,74 @@
+[
+  {
+    "title": "لثة تنزف وجروح ما تبراش",
+    "body": "شاب عمره 24، عايش بروحه وأكله كله معلبات من شهور\nلثته تنزف، ونقط نزيف حوالين بصيلات الشعر\nوجرح في إيده من 3 أسابيع ما براش",
+    "q": "شن السبب الأرجح؟",
+    "o": ["نقص فيتامين C", "نقص فيتامين K", "نقص فيتامين B12", "نقص فيتامين D"],
+    "a": 0,
+    "e": "Scurvy: فيتامين C لازم لـhydroxylation الـproline والـlysine في الكولاجين. كولاجين ضعيف = أوعية هشة وجروح ما تبراش.",
+    "ans": "<b>Scurvy</b> من نقص فيتامين C\n• فيتامين C يحتاجه إنزيم <b>prolyl/lysyl hydroxylase</b> باش يتكوّن الكولاجين\n• العلامات: نزيف اللثة، <b>perifollicular haemorrhages</b>، corkscrew hair، جروح بطيئة\n• فيتامين K يعطي نزيف لكن بلا مشاكل جروح وشعر"
+  },
+  {
+    "title": "تعب وأظافر على شكل ملعقة",
+    "body": "طالبة عمرها 20، دورتها غزيرة من سنين\nتعبانة ديما، وتحب تاكل الثلج\nأظافرها مقعّرة كيف الملعقة\nالدم: Hb واطي، MCV واطي",
+    "q": "شن التشخيص الأرجح؟",
+    "o": ["فقر دم من نقص الحديد", "فقر دم من نقص B12", "فقر دم من نقص الفولات", "فقر دم انحلالي"],
+    "a": 0,
+    "e": "MCV واطي = microcytic. مع نزيف مزمن وpica وkoilonychia: نقص الحديد. B12 والفولات يعطوا macrocytic.",
+    "ans": "<b>Iron deficiency anaemia</b>\n• <b>Microcytic hypochromic</b>، والـferritin واطي\n• السبب عند البنات غالباً الدورة الغزيرة\n• <b>Pica</b> (أكل الثلج) و<b>koilonychia</b> علامات مشهورة\n• نقص B12 أو الفولات = macrocytic (MCV عالي)"
+  },
+  {
+    "title": "ما يقدرش يرفع كف إيده",
+    "body": "رجل عمره 35 طاح وانكسر عظم العضد من النص (midshaft humerus)\nبعد الكسر: ما يقدرش يرفع الرسغ والصوابع\nإيده متدلية لتحت (wrist drop)",
+    "q": "أي عصب الأرجح تضرر؟",
+    "o": ["Radial nerve", "Ulnar nerve", "Median nerve", "Axillary nerve"],
+    "a": 0,
+    "e": "الـradial nerve يمشي في الـradial (spiral) groove ورا العضد، فيتضرر مع كسر نص العضد ويعطي wrist drop.",
+    "ans": "<b>Radial nerve</b> في الـ<b>radial groove</b>\n• يغذي عضلات الـextensors في الساعد\n• تلفه = <b>wrist drop</b>\n• كسر رقبة العضد الجراحية = axillary nerve\n• كسر الـmedial epicondyle = ulnar nerve"
+  },
+  {
+    "title": "إيد على شكل مخلب",
+    "body": "شاب ضرب كوعه من الجهة الداخلية (medial epicondyle) في حادث\nبعد أسابيع: الإصبع الرابع والخامس معقوفين\nضمور في عضلات الإيد الصغيرة وتنميل في الخنصر",
+    "q": "أي عصب تضرر؟",
+    "o": ["Ulnar nerve", "Median nerve", "Radial nerve", "Musculocutaneous nerve"],
+    "a": 0,
+    "e": "الـulnar nerve يعدّي ورا الـmedial epicondyle. تلفه يضعف الـinterossei والـlumbricals 3 و4 ويعطي claw hand في الرابع والخامس.",
+    "ans": "<b>Ulnar nerve</b> ورا الـ<b>medial epicondyle</b>\n• يغذي أغلب عضلات الإيد الصغيرة (interossei، hypothenar، lumbricals 3–4)\n• تلفه = <b>claw hand</b> في الإصبع الرابع والخامس\n• الإحساس: الخنصر ونص البنصر"
+  },
+  {
+    "title": "طفل رجليه مقوسة",
+    "body": "طفل عمره سنتين، ما يطلعش للشمس، ورضاعة طبيعية بس من غير مكملات\nرجليه مقوسة (bowed legs)\nانتفاخ في أطراف الضلوع (rachitic rosary)",
+    "q": "شن النقص الأرجح؟",
+    "o": ["فيتامين D", "فيتامين A", "فيتامين C", "الحديد"],
+    "a": 0,
+    "e": "Rickets: نقص فيتامين D يقلّل امتصاص الكالسيوم والفوسفات، والعظم ما يتمعدنش كويس. عند الكبار اسمه osteomalacia.",
+    "ans": "<b>Rickets</b> من نقص فيتامين D\n• فيتامين D يزيد امتصاص <b>Ca</b> و<b>PO4</b> من الأمعاء\n• نقصه = عظم ما يتمعدنش: رجلين مقوسة، rachitic rosary\n• عند الكبار: <b>osteomalacia</b>\n• الشمس هي المصدر الأساسي"
+  },
+  {
+    "title": "نورمال سالين: وين يمشي؟",
+    "body": "مريض نزف شوية ودخل الطوارئ\nعطوه <b>1 لتر 0.9% Normal Saline</b> في الوريد\nالطبيب المقيم يسأل: اللتر هذا وين يتوزع في الجسم؟",
+    "q": "وين يتوزع الـnormal saline؟",
+    "o": ["الـECF بس (plasma + interstitial)", "الـICF بس", "بالنص بين الـICF والـECF", "الـplasma بس"],
+    "a": 0,
+    "e": "الـnormal saline isotonic: ما يدخلش الخلايا. يتوزع في الـECF، وحوالي الربع بس يقعد في الـplasma والباقي يمشي للـinterstitial.",
+    "ans": "الـ<b>normal saline isotonic</b>\n• ما فيش فرق osmotic، فما يدخلش الـICF\n• يتوزع في الـ<b>ECF</b>: حوالي الربع plasma والباقي interstitial\n• الـ<b>5% dextrose</b> بعد ما الجلوكوز يتحرق يتوزع كماء حر في كل الجسم"
+  },
+  {
+    "title": "تلخبط ومشية مش متزنة",
+    "body": "رجل عمره 50 ياكل قليل وتغذيته ضعيفة جداً\nجابوه أهله: متلخبط، مشيته مش متزنة (ataxia)\nوحركة عيونه مش طبيعية (ophthalmoplegia)",
+    "q": "شن النقص الأرجح؟",
+    "o": ["Thiamine (B1)", "Niacin (B3)", "Folate (B9)", "Vitamin E"],
+    "a": 0,
+    "e": "Wernicke encephalopathy: نقص B1. الثلاثي: confusion + ataxia + ophthalmoplegia. يعطوا thiamine قبل الجلوكوز.",
+    "ans": "<b>Wernicke encephalopathy</b> من نقص <b>thiamine (B1)</b>\n• الثلاثي: <b>confusion + ataxia + ophthalmoplegia</b>\n• B1 coenzyme لـpyruvate dehydrogenase وα-KG dehydrogenase\n• القاعدة: thiamine <b>قبل</b> الجلوكوز\n• نقص B3 = pellagra (3 Ds)"
+  },
+  {
+    "title": "مولود إيده متدلية",
+    "body": "مولود جديد بعد ولادة صعبة، شدوا راسه بقوة\nذراعه اليمين متدلية لجنبه، ملفوفة للداخل\nوالساعد ممدود (waiter's tip position)",
+    "q": "أي جزء من الـbrachial plexus تضرر؟",
+    "o": ["Upper trunk (C5–C6)", "Lower trunk (C8–T1)", "Posterior cord", "Radial nerve بس"],
+    "a": 0,
+    "e": "Erb's palsy: شد الراس بعيد عن الكتف يضر الـupper trunk (C5–C6). الـlower trunk (C8–T1) = Klumpke's palsy وclaw hand.",
+    "ans": "<b>Erb's palsy</b>: <b>upper trunk C5–C6</b>\n• شد الراس بعيد عن الكتف وقت الولادة\n• الوضعية: <b>waiter's tip</b> (adduction + internal rotation + extension)\n• شد الذراع لفوق يضر الـlower trunk C8–T1 = <b>Klumpke's palsy</b>"
+  }
+]

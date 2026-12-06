@@ -2,6 +2,7 @@
 //  • بطاقة معلومة/نصيحة/احفظها: يوم إيه ويوم لا من الساعة 4 العشية (ليبيا)، مش الجمعة
 //  • «أسبوعك» السبت من الساعة 9 الصبح: امتحانات ومواعيد الأيام السبعة الجاية (لو فيه)
 //  • «تحدي الأسبوع» الأربعاء من الساعة 6 العشية: بطاقة + استطلاع مشاركة
+//  • «حالة الأسبوع» الأحد من الساعة 6 العشية: حالة + استطلاع Quiz، والحل الاثنين 6 العشية؛ وتتمسح بعد يومين
 // node designer/run.mjs [--dry] [--force fact|week|challenge] [--out dir]
 import fs from "fs";
 import path from "path";
@@ -55,11 +56,11 @@ async function bot(method, fields, file) {
 }
 
 // ستيكر القناة بعد كل منشور (يتسجّل في الناقل /sticker)؛ لو مش مسجّل ما يصير شي
-let STICKER;
+let STICKER, lastSticker;
 async function stick() {
   if (DRY) return;
   if (STICKER === undefined) STICKER = await fetch("https://nawat-relay.dagez2006.workers.dev/sticker?get=1").then((r) => r.json()).then((j) => j.id || "").catch(() => "");
-  if (STICKER) try { await bot("sendSticker", { chat_id: TARGET, sticker: STICKER, disable_notification: "true" }); } catch (e) { console.log("sticker:", e.message); }
+  if (STICKER) try { lastSticker = (await bot("sendSticker", { chat_id: TARGET, sticker: STICKER, disable_notification: "true" })).message_id; } catch (e) { console.log("sticker:", e.message); }
 }
 
 let browser;
@@ -130,6 +131,55 @@ async function challenge() {
   if (!DRY) state.chalN++;
 }
 
+// ── حالة الأسبوع (designer/cases.json): حالة قصيرة + Quiz، والحل تاني يوم ──
+// الكوزات متاعنا تتمسح بعد يومين (قرار المستخدم 2026-12-07): نسجّلوا أرقامها في state.del
+const DEL_AFTER = 46 * 3600e3, TG_LIMIT = 48 * 3600e3;
+async function caseWeek() {
+  const C = JSON.parse(fs.readFileSync(path.join(DIR, "cases.json"), "utf8"));
+  const n = state.caseN || 0, c = C[n % C.length];
+  const data = { mode: "fact", theme: "blue", chip: "🩺 حالة الأسبوع", sub: "فعالية · شخّصها", title: c.title, subtitle: "", body: c.body };
+  const caption = `🩺 <b>حالة الأسبوع</b>\n\n<b>${c.title}</b>\n${c.body}\n\n❓ <b>${c.q}</b>\nجاوب في الاستطلاع تحت 👇\n<i>الحل والشرح بكرة الساعة 6 العشية</i>`;
+  const ids = [];
+  await publish("case:" + ymd, data, caption.slice(0, 1024), async (m) => {
+    ids.push(m.message_id);
+    const order = c.o.map((_, i) => i).sort(() => Math.random() - 0.5);
+    const p = await bot("sendPoll", { chat_id: TARGET, type: "quiz", question: c.q, options: order.map((i) => ({ text: c.o[i] })), correct_option_id: String(order.indexOf(c.a)), explanation: c.e.slice(0, 200), is_anonymous: "true", disable_notification: "true" });
+    const e = await bot("sendMessage", { chat_id: TARGET, text: `☝️ <i>جاوب قبل ما تشوف الحل، وبكرة نشرحوها</i>\n\n${footer(["نواة_الطب", "حالة_الأسبوع"])}`, parse_mode: "HTML", disable_notification: "true", link_preview_options: { is_disabled: true } });
+    ids.push(p.message_id, e.message_id);
+  });
+  if (DRY) return;
+  ids.push(lastSticker);
+  state.caseLast = { n, mid: ids[0], at: Date.now() };
+  (state.del = state.del || []).push({ ids: ids.filter(Number.isInteger), at: Date.now() });
+  state.caseN = n + 1;
+}
+async function caseAnswer() {
+  const C = JSON.parse(fs.readFileSync(path.join(DIR, "cases.json"), "utf8"));
+  const L = state.caseLast; if (!L) return console.log("caseans: ما فيش حالة");
+  const c = C[L.n % C.length];
+  const text = `✅ <b>حل حالة الأسبوع: ${c.title}</b>\n\nالإجابة: <b>${c.o[c.a]}</b>\n\n${c.ans}\n\n<i>🩺 حالة جديدة الأحد الجاي</i>\n\n${footer(["نواة_الطب", "حالة_الأسبوع"])}`;
+  console.log("→ caseans", c.title);
+  if (DRY) return;
+  const m = await bot("sendMessage", { chat_id: TARGET, text, parse_mode: "HTML", disable_notification: "true", link_preview_options: { is_disabled: true }, reply_parameters: { message_id: L.mid, allow_sending_without_reply: true } });
+  lastSticker = undefined; await stick();
+  // الحل يتمسح مع الحالة (في نفس الوقت)
+  (state.del = state.del || []).push({ ids: [m.message_id, lastSticker].filter(Number.isInteger), at: L.at });
+  state.done["caseans:" + ymd] = m.message_id;
+  L.answered = true;
+}
+async function sweep() {
+  if (DRY || !(state.del || []).length) return;
+  const keep = [];
+  for (const x of state.del) {
+    const age = Date.now() - x.at;
+    if (age >= TG_LIMIT) { console.log("del: فات الوقت", x.ids); continue; }
+    if (age < DEL_AFTER) { keep.push(x); continue; }
+    try { await bot("deleteMessages", { chat_id: TARGET, message_ids: x.ids }); console.log("del:", x.ids); }
+    catch (e) { console.log("del err:", e.message); keep.push(x); }
+  }
+  state.del = keep;
+}
+
 // ── السلاسل (designer/series.json): USMLE · PLAB · البحث العلمي بالدور، حلقتين في اليوم (11 الصبح و5 العشية) ──
 async function series(slot = "") {
   const S = JSON.parse(fs.readFileSync(path.join(DIR, "series.json"), "utf8"));
@@ -186,6 +236,9 @@ const due = (key, ok) => FORCE === key.split(":")[0] || (!FORCE && ok && !state.
 try {
   if (due("week:" + ymd, wday === 6 && hour >= 9)) await week();
   if (due("challenge:" + ymd, wday === 3 && hour >= 18)) await challenge();
+  if (due("case:" + ymd, wday === 0 && hour >= 18)) await caseWeek();
+  else if (FORCE === "caseans" || (!FORCE && state.caseLast && !state.caseLast.answered && Date.now() - state.caseLast.at > 20 * 3600e3 && hour >= 18 && hour < 23)) await caseAnswer();
+  await sweep();
   if (due("fact:" + ymd, wday !== 5 && dayN % 2 === 0 && hour >= 16)) await fact();
   // حلقتين في اليوم: 11 الصبح و5 العشية (وحدة بس في كل دورة، باش ما ينزلوش ورا بعض)
   if (due("series:" + ymd, hour >= 11)) await series();
