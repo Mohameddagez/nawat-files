@@ -71,15 +71,11 @@ def file_info(m, text=""):
         return None
     name = getattr(m.file, "name", None) or ""
     ext = (os.path.splitext(name)[1] or m.file.ext or "").lower()
-    if getattr(m, "voice", None):
-        kind, name = "voice", name or f"voice{ext or '.ogg'}"
+    # قرار المستخدم (2026-12-06): لا فويسات ولا صوتيات من القنوات الثانية، القناة عندها هويتها
+    if getattr(m, "voice", None) or getattr(m, "audio", None) or ext in AUD_EXTS:
+        return None
     elif getattr(m, "video_note", None) or getattr(m, "gif", None) or getattr(m, "sticker", None):
         return None
-    elif getattr(m, "audio", None) or ext in AUD_EXTS:
-        title = " ".join(x for x in (name, getattr(m.file, "title", None) or "", text or "") if x)
-        if not STUDY.search(title):
-            return None  # صوت مش دراسي (أنشودة/أغنية…): ما ننقلوهش
-        kind = "audio"
     elif ext in DOC_EXTS:
         kind = "doc"
     elif ext in ZIP_EXTS:
