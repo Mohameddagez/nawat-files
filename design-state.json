@@ -9,7 +9,8 @@
   "fact:2026-12-05": 287,
   "series:2026-12-05b": 291,
   "series:2026-12-06": 342,
-  "series:2026-12-06b": 364
+  "series:2026-12-06b": 364,
+  "series:2026-12-07": 424
  },
  "factN": 1,
  "chalN": 0,
@@ -20,8 +21,8 @@
  "ser": {
   "summary": 2,
   "usmle": 2,
-  "plab": 1,
+  "plab": 2,
   "research": 1
  },
- "serN": 2
+ "serN": 3
 }
