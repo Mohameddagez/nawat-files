@@ -14,7 +14,8 @@
   "q:2026-12-07-jadid2": 426,
   "fact:2026-12-07": 430,
   "series:2026-12-07b": 448,
-  "series:2026-12-08": 492
+  "series:2026-12-08": 492,
+  "series:2026-12-08b": 498
  },
  "factN": 2,
  "chalN": 0,
@@ -28,7 +29,8 @@
   "usmle": 2,
   "plab": 2,
   "research": 2,
-  "story": 1
+  "story": 1,
+  "rare": 1
  },
- "serN": 5
+ "serN": 6
 }
