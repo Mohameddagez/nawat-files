@@ -22,7 +22,8 @@
   "challenge:2026-12-09": 586,
   "series:2026-12-10": 639,
   "series:2026-12-10b": 657,
-  "series:2026-12-11": 682
+  "series:2026-12-11": 682,
+  "series:2026-12-11b": 726
  },
  "factN": 3,
  "chalN": 1,
@@ -36,9 +37,9 @@
   "usmle": 3,
   "plab": 3,
   "research": 3,
-  "story": 1,
+  "story": 2,
   "rare": 1,
   "mn": 1
  },
- "serN": 4
+ "serN": 5
 }
