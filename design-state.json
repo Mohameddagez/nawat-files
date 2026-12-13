@@ -28,7 +28,8 @@
   "series:2026-12-12": 875,
   "series:2026-12-12b": 881,
   "series:2026-12-13": 937,
-  "fact:2026-12-13": 940
+  "fact:2026-12-13": 940,
+  "series:2026-12-13b": 942
  },
  "factN": 4,
  "chalN": 1,
@@ -39,12 +40,12 @@
  },
  "ser": {
   "summary": 4,
-  "usmle": 3,
+  "usmle": 4,
   "plab": 3,
   "research": 3,
   "story": 2,
   "rare": 2,
   "mn": 2
  },
- "serN": 1
+ "serN": 2
 }
