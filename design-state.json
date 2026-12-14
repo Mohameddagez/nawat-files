@@ -31,7 +31,8 @@
   "fact:2026-12-13": 940,
   "series:2026-12-13b": 942,
   "case:2026-12-13": 944,
-  "series:2026-12-14": 986
+  "series:2026-12-14": 986,
+  "series:2026-12-14b": 992
  },
  "factN": 4,
  "chalN": 1,
@@ -44,12 +45,12 @@
   "summary": 4,
   "usmle": 4,
   "plab": 4,
-  "research": 3,
+  "research": 4,
   "story": 2,
   "rare": 2,
   "mn": 2
  },
- "serN": 3,
+ "serN": 4,
  "caseLast": {
   "n": 0,
   "mid": 944,
