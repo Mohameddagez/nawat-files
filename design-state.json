@@ -37,7 +37,8 @@
   "series:2026-12-15": 1021,
   "fact:2026-12-15": 1035,
   "series:2026-12-15b": 1037,
-  "series:2026-12-16": 1079
+  "series:2026-12-16": 1079,
+  "series:2026-12-16b": 1097
  },
  "factN": 5,
  "chalN": 1,
@@ -47,7 +48,7 @@
   "q:2026-12-07-jadid2": 426
  },
  "ser": {
-  "summary": 4,
+  "summary": 5,
   "usmle": 4,
   "plab": 4,
   "research": 4,
@@ -55,7 +56,7 @@
   "rare": 3,
   "mn": 3
  },
- "serN": 0,
+ "serN": 1,
  "caseLast": {
   "n": 0,
   "mid": 944,
