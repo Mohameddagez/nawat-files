@@ -42,7 +42,8 @@
   "challenge:2026-12-16": 1099,
   "series:2026-12-17": 1126,
   "fact:2026-12-17": 1136,
-  "series:2026-12-17b": 1140
+  "series:2026-12-17b": 1140,
+  "series:2026-12-18": 1199
  },
  "factN": 6,
  "chalN": 2,
@@ -55,12 +56,12 @@
   "summary": 5,
   "usmle": 5,
   "plab": 5,
-  "research": 4,
+  "research": 5,
   "story": 3,
   "rare": 3,
   "mn": 3
  },
- "serN": 3,
+ "serN": 4,
  "caseLast": {
   "n": 0,
   "mid": 944,
