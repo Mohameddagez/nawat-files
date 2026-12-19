@@ -45,7 +45,8 @@
   "series:2026-12-17b": 1140,
   "series:2026-12-18": 1199,
   "series:2026-12-18b": 1216,
-  "week:2026-12-19": "empty"
+  "week:2026-12-19": "empty",
+  "series:2026-12-19": 1241
  },
  "factN": 6,
  "chalN": 2,
@@ -60,10 +61,10 @@
   "plab": 5,
   "research": 5,
   "story": 4,
-  "rare": 3,
+  "rare": 4,
   "mn": 3
  },
- "serN": 5,
+ "serN": 6,
  "caseLast": {
   "n": 0,
   "mid": 944,
