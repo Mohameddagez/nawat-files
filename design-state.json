@@ -46,9 +46,11 @@
   "series:2026-12-18": 1199,
   "series:2026-12-18b": 1216,
   "week:2026-12-19": "empty",
-  "series:2026-12-19": 1241
+  "series:2026-12-19": 1241,
+  "fact:2026-12-19": 1250,
+  "series:2026-12-19b": 1252
  },
- "factN": 6,
+ "factN": 7,
  "chalN": 2,
  "queue": {
   "q:2026-12-04-jadid": 230,
@@ -62,9 +64,9 @@
   "research": 5,
   "story": 4,
   "rare": 4,
-  "mn": 3
+  "mn": 4
  },
- "serN": 6,
+ "serN": 0,
  "caseLast": {
   "n": 0,
   "mid": 944,
