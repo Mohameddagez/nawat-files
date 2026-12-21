@@ -53,7 +53,8 @@
   "series:2026-12-20b": 1268,
   "case:2026-12-20": 1270,
   "series:2026-12-21": 1363,
-  "fact:2026-12-21": 1371
+  "fact:2026-12-21": 1371,
+  "series:2026-12-21b": 1373
  },
  "factN": 8,
  "chalN": 2,
@@ -66,12 +67,12 @@
   "summary": 6,
   "usmle": 6,
   "plab": 6,
-  "research": 5,
+  "research": 6,
   "story": 4,
   "rare": 4,
   "mn": 4
  },
- "serN": 3,
+ "serN": 4,
  "caseLast": {
   "n": 1,
   "mid": 1270,
