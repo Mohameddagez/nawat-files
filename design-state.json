@@ -1,6 +1,5 @@
 {
  "done": {
-  "series:2026-12-05": 276,
   "q:2026-12-05-zidni-ilma": 279,
   "fact:2026-12-05": 287,
   "series:2026-12-05b": 291,
@@ -59,7 +58,8 @@
   "series:2026-12-23b": 1533,
   "challenge:2026-12-23": 1535,
   "series:2026-12-24": 1551,
-  "series:2026-12-24b": 1570
+  "series:2026-12-24b": 1570,
+  "series:2026-12-25": 1657
  },
  "factN": 9,
  "chalN": 3,
@@ -72,12 +72,12 @@
   "summary": 7,
   "usmle": 7,
   "plab": 7,
-  "research": 6,
+  "research": 7,
   "story": 5,
   "rare": 5,
   "mn": 5
  },
- "serN": 3,
+ "serN": 4,
  "caseLast": {
   "n": 1,
   "mid": 1270,
