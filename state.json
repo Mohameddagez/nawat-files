@@ -29,7 +29,7 @@
   "medicall_studentt": 2740,
   "jjdijsshy19": 4311,
   "physiology_updates": 44,
-  "Ta3alm_Medical": 19035,
+  "Ta3alm_Medical": 19040,
   "Medical_Encyclopediaa": 26008,
   "YONX066": 32769,
   "Synapse12Point": 1939,
@@ -39,14 +39,6 @@
   "DrMohamedElkhomsi": 4770
  },
  "seen": [
-  "mcq gene د.عبدالباري.pdf|763909",
-  "n:mcq gene د عبدالباري",
-  "dr. mohamed elkhomsi gene expresion mcq collection.pdf|714761",
-  "n:dr mohamed elkhomsi gene expresion mcq collection",
-  "mcq gene د.الخمسي.pdf|1992552",
-  "n:mcq gene د الخمسي",
-  "اسئلة recombinant .pdf|11364335",
-  "n:اسئلة recombinant",
   "أسئلة regulation .pdf|17210315",
   "n:أسئلة regulation",
   "heme metabolism mcq أسئلة _260122_193724.pdf|11078671",
@@ -938,6 +930,14 @@
   "autoimmunity_exam_analysis.pdf|45670",
   "n:autoimmunity exam analysis",
   "tumour_immunology_exam_analysis.pdf|38415",
-  "n:tumour immunology exam analysis"
+  "n:tumour immunology exam analysis",
+  "virology_exam_analysis.pdf|36242",
+  "n:virology exam analysis",
+  "immune_response_exam_analysis.pdf|27296",
+  "n:immune response exam analysis",
+  "mycology_exam_analysis.pdf|30567",
+  "n:mycology exam analysis",
+  "sterilization_exam_analysis.pdf|31960",
+  "n:sterilization exam analysis"
  ]
 }
